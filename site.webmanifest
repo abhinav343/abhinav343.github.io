@@ -1,0 +1,12 @@
+{
+  "name": "Abhinav Gupta",
+  "short_name": "A. Gupta",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#07080f",
+  "theme_color": "#07080f",
+  "icons": [
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

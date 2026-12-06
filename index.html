@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhinav Gupta · Astrophysics, Statistics &amp; Quantitative Finance</title>
+  <meta name="description" content="Abhinav Gupta: M.S. Astronomy & Astrophysics student at IIST with a computer science and data science background. Reproducible projects in cosmology, particle physics, galaxies, statistical physics and quantitative finance.">
+  <meta name="author" content="Abhinav Gupta">
+  <meta name="theme-color" content="#07080f">
+  <link rel="canonical" href="https://abhinav343.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abhinav343.github.io/">
+  <meta property="og:title" content="Abhinav Gupta · Astrophysics, Statistics & Quantitative Finance">
+  <meta property="og:description" content="Seven reproducible projects: supernova cosmology, CMS particle physics, dark-matter halos, critical phenomena, statistical arbitrage, volatility risk and option pricing.">
+  <meta property="og:image" content="https://abhinav343.github.io/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abhinav Gupta · Astrophysics, Statistics & Quantitative Finance">
+  <meta name="twitter:description" content="Reproducible projects in cosmology, particle physics, statistical physics and quantitative finance.">
+  <meta name="twitter:image" content="https://abhinav343.github.io/assets/img/og-card.jpg">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="preload" as="image" href="/assets/img/m42.webp" type="image/webp">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhinav Gupta",
+    "url": "https://abhinav343.github.io/",
+    "image": "https://abhinav343.github.io/assets/img/portrait.jpg",
+    "jobTitle": "M.S. student, Astronomy and Astrophysics",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Space Science and Technology" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Noida Institute of Engineering and Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" }
+    ],
+    "knowsAbout": ["Astrophysics", "Cosmology", "Particle physics", "Bayesian statistics", "Monte Carlo methods", "Quantitative finance", "Data science", "Python"],
+    "email": "mailto:gabhinav343@gmail.com",
+    "sameAs": ["https://github.com/abhinav343", "https://www.linkedin.com/in/abhinav-gupta-62361b24b"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#top" aria-label="Abhinav Gupta, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="14.5" ry="5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55" transform="rotate(-28 16 16)"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+        <span>Abhinav Gupta</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#lab">Lab work</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <a class="btn btn--small btn--ghost nav__gh" href="https://github.com/abhinav343" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--small" href="/assets/docs/Abhinav_Gupta_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <button class="icon-btn nav__menu" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__sky" id="sky" aria-hidden="true"></canvas>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Astrophysics · Statistics · Quantitative finance</p>
+          <h1 id="hero-title" class="hero__title">Abhinav <em>Gupta</em></h1>
+          <p class="hero__lead">I'm a master's student in Astronomy and Astrophysics at IIST with a background in computer science and data science. I like turning real data into honest numbers with honest error bars, whether the data come from supernovae, the CMS detector or the stock market.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#projects">See the projects</a>
+            <a class="btn btn--ghost" href="/assets/docs/Abhinav_Gupta_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+            <a class="btn btn--ghost" href="https://github.com/abhinav343" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <ul class="hero__meta" aria-label="At a glance">
+            <li><span class="k">Based in</span> Thiruvananthapuram, Kerala</li>
+            <li><span class="k">Projects</span> 7 public, tested, reproducible</li>
+            <li><span class="k">Tools</span> Python, Bayesian &amp; Monte Carlo methods</li>
+          </ul>
+        </div>
+        <figure class="hero__figure">
+          <picture>
+            <source srcset="/assets/img/m42-sm.webp 800w, /assets/img/m42.webp 1583w" sizes="(max-width: 900px) 92vw, 46vw" type="image/webp">
+            <img src="/assets/img/m42.jpg" width="1583" height="1095" alt="False-colour image of the Orion Nebula, M42, glowing magenta around the bright Trapezium stars at its centre." fetchpriority="high">
+          </picture>
+          <figcaption><span class="mono">M42 · Orion Nebula</span> My three-colour composite, made from raw CCD frames I calibrated, aligned and stacked in IRAF.</figcaption>
+        </figure>
+      </div>
+      <a class="hero__scroll" href="#about" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about__photo reveal">
+          <picture>
+            <source srcset="/assets/img/portrait.webp" type="image/webp">
+            <img src="/assets/img/portrait.jpg" width="720" height="900" alt="Portrait of Abhinav Gupta in a grey jacket, standing in front of a graffiti wall." loading="lazy">
+          </picture>
+        </div>
+        <div class="about__text reveal">
+          <p class="eyebrow">01 · About</p>
+          <h2 id="about-title" class="h2">A physicist with a <em>programmer's toolkit</em></h2>
+          <p>I'm studying for a master's in Astronomy and Astrophysics at the <strong>Indian Institute of Space Science and Technology (IIST)</strong>, Thiruvananthapuram, where my research is in extragalactic radio astronomy. Before that I trained as a software engineer: a B.Tech in Computer Science and Engineering from NIET, Greater Noida, taken alongside IIT Madras's online B.S. in Data Science and Applications.</p>
+          <p>Most of what I enjoy sits where physics meets statistics. I write my own samplers and fitters, check them against exact results and published analyses, and report negative results when that's what the data say. The same habits carry over to finance, where a backtest that looks too good usually is.</p>
+          <p>Away from the data, I play chess (around 1800 on Chess.com) and watch a lot of films.</p>
+          <dl class="facts">
+            <div><dt>Physics</dt><dd>Cosmology, particle physics, galaxies, statistical mechanics</dd></div>
+            <div><dt>Statistics</dt><dd>MCMC, nested sampling, likelihood fits, bootstrap, multiple testing</dd></div>
+            <div><dt>Finance</dt><dd>Volatility models, risk backtesting, derivatives pricing, stat arb</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">02 · Projects</p>
+          <h2 id="projects-title" class="h2">Seven projects, <em>public data, tested code</em></h2>
+          <p class="section__sub">Every project is reproducible from public data and has unit tests running on GitHub Actions. Each one checks its results against exact solutions or published analyses wherever possible.</p>
+        </header>
+
+        <h3 class="group-title mono reveal">Physics &amp; astrophysics</h3>
+        <div class="pcards">
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/supernova.jpg" data-caption="Hubble diagram of 1,590 Pantheon+ Type Ia supernovae with the best-fitting flat ΛCDM model and residuals.">
+              <picture><source srcset="/assets/img/projects/supernova.webp" type="image/webp"><img src="/assets/img/projects/supernova.jpg" width="1200" height="960" alt="Hubble diagram: distance modulus against redshift for 1,590 supernovae, with a flat Lambda-CDM fit and residual panel." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Cosmology</span><span class="tag">Bayesian inference</span></p>
+              <h4 class="h3 h3--sm">Bayesian cosmology with Pantheon+ supernovae</h4>
+              <p>An affine-invariant MCMC sampler and a nested sampler written from scratch, run on 1,590 Type Ia supernovae with the full systematic covariance. Four cosmologies are compared by Bayesian evidence.</p>
+              <p class="result"><span class="mono">Result</span> Ω<sub>m</sub> = 0.332 ± 0.018 and w = −0.90 ± 0.15, matching the published Pantheon+ analysis. The expansion started accelerating at z ≈ 0.59.</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/supernova-cosmology" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/dimuon.jpg" data-caption="Invariant-mass spectrum of 100,000 dimuon events from CMS 2011 open data, with the known resonances labelled.">
+              <picture><source srcset="/assets/img/projects/dimuon.webp" type="image/webp"><img src="/assets/img/projects/dimuon.jpg" width="1200" height="667" alt="Log-log dimuon invariant mass spectrum showing peaks for eta, rho/omega, phi, J/psi, psi(2S), Upsilon and Z." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Particle physics</span><span class="tag">CERN open data</span></p>
+              <h4 class="h3 h3--sm">Dimuon resonances in CMS open data</h4>
+              <p>Unbinned maximum-likelihood fits of the J/ψ, ψ(2S), Υ(nS) and Z, profile-likelihood significances, and a search for a new narrow resonance. The search accounts for the look-elsewhere effect with pseudo-experiments and sets CLs upper limits.</p>
+              <p class="result"><span class="mono">Result</span> Γ<sub>Z</sub> = 2.19 ± 0.22 GeV and Υ(3S) at 9.3σ. No new resonance: the largest excess is 2.2σ local, global p = 0.74.</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/cms-dimuon-resonances" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/sparc.jpg" data-caption="Rotation-curve decompositions of six SPARC galaxies with cuspy NFW and cored Burkert dark-matter halos.">
+              <picture><source srcset="/assets/img/projects/sparc.webp" type="image/webp"><img src="/assets/img/projects/sparc.jpg" width="1200" height="702" alt="Six panels of galaxy rotation curves with data points, NFW and Burkert halo fits, and gas and disk contributions." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Dark matter</span><span class="tag">Galaxies</span></p>
+              <h4 class="h3 h3--sm">Dark-matter halos of 149 SPARC galaxies</h4>
+              <p>Bayesian fits of cuspy (NFW) and cored halos to every rotation curve, with distance, inclination and mass-to-light ratios marginalised. The fits feed population studies of the cusp–core problem and two galaxy scaling relations.</p>
+              <p class="result"><span class="mono">Result</span> 71% of galaxies prefer cored halos, mostly dwarfs. The radial acceleration relation (g<sub>†</sub> = 1.17) and the Tully–Fisher slope (3.83) match the literature.</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/sparc-dark-matter" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/ising.jpg" data-caption="Susceptibility of the 2D Ising model for L = 8 to 96 and its data collapse with the exact critical exponents.">
+              <picture><source srcset="/assets/img/projects/ising.webp" type="image/webp"><img src="/assets/img/projects/ising.jpg" width="1200" height="458" alt="Left: susceptibility curves for seven lattice sizes. Right: the same curves collapsing onto one universal function." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Statistical physics</span><span class="tag">Monte Carlo</span></p>
+              <h4 class="h3 h3--sm">Critical phenomena in the 2D Ising model</h4>
+              <p>Metropolis and Wolff cluster algorithms compiled with numba, with histogram reweighting, jackknife errors and finite-size scaling on lattices up to 96 × 96. Every number is checked against Onsager's exact solution.</p>
+              <p class="result"><span class="mono">Result</span> T<sub>c</sub> = 2.2703 ± 0.0009 (exact 2.2692), with γ/ν, β/ν and ν within 2σ of the exact values. Wolff updates beat critical slowing down by more than 100×.</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/ising-critical-phenomena" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Live Ising simulation -->
+        <section class="sim reveal" aria-labelledby="sim-title">
+          <div class="sim__intro">
+            <p class="eyebrow eyebrow--muted">Try it</p>
+            <h3 id="sim-title" class="h3">Watch a phase transition happen</h3>
+            <p>A live Metropolis simulation of the 2D Ising model, running in your browser. Each pixel is a magnetic spin pointing up or down. Below the critical temperature the spins order into large domains; above it, thermal noise wins. Right at <em>T</em><sub>c</sub> ≈ 2.269, domains of every size appear.</p>
+            <div class="controls">
+              <label><span>Temperature T</span> <output id="o-temp">2.27</output>
+                <input type="range" id="s-temp" min="1.0" max="4.0" step="0.01" value="2.27" aria-describedby="o-temp"></label>
+            </div>
+            <div class="sim__buttons">
+              <button class="btn btn--small" type="button" id="sim-play">Pause</button>
+              <button class="btn btn--small btn--ghost" type="button" id="sim-hot">Randomise</button>
+              <button class="btn btn--small btn--ghost" type="button" id="sim-cold">All spins up</button>
+              <button class="btn btn--small btn--ghost" type="button" id="sim-tc">Set T = T<sub>c</sub></button>
+            </div>
+            <p class="sim__readout">Magnetisation <strong id="o-mag">0.00</strong> · Energy per spin <strong id="o-en">0.00</strong></p>
+          </div>
+          <div class="sim__canvas-wrap">
+            <canvas id="ising-canvas" width="160" height="160" role="img" aria-label="Animated grid of up and down spins from a Monte Carlo simulation of the Ising model."></canvas>
+          </div>
+        </section>
+
+        <h3 class="group-title mono reveal">Quantitative finance &amp; data science</h3>
+        <div class="pcards">
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/statarb.jpg" data-caption="Engle–Granger p-values in one formation window, and naive rejections versus Benjamini–Hochberg discoveries in every window from 2011 to 2025.">
+              <picture><source srcset="/assets/img/projects/statarb.webp" type="image/webp"><img src="/assets/img/projects/statarb.jpg" width="1200" height="400" alt="Left: sorted cointegration p-values against the Benjamini-Hochberg line. Right: bar chart of naive and FDR-controlled pair counts per window." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Statistical arbitrage</span><span class="tag">Backtesting</span></p>
+              <h4 class="h3 h3--sm">Pairs trading, done honestly</h4>
+              <p>Cointegration pair selection with false-discovery-rate control and Kalman-filter hedge ratios, in a walk-forward backtest with no look-ahead (enforced by a test). Sharpe ratios come with bootstrap intervals and deflation for multiple trials.</p>
+              <p class="result"><span class="mono">Result</span> Naive tests find about as many "cointegrated" pairs as chance alone would. Out of sample, the strategy is market-neutral but shows no detectable edge, a deliberately reported null result.</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/pairs-trading-statarb" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/volatility.jpg" data-caption="Daily 99% Value-at-Risk forecasts and exceptions during the 2008 financial crisis and the COVID-19 crash.">
+              <picture><source srcset="/assets/img/projects/volatility.webp" type="image/webp"><img src="/assets/img/projects/volatility.jpg" width="1200" height="731" alt="Two panels of S&amp;P 500 daily returns with Value-at-Risk bands from three models, marking exceptions in 2008 and 2020." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Risk management</span><span class="tag">Econometrics</span></p>
+              <h4 class="h3 h3--sm">Volatility models &amp; VaR backtesting</h4>
+              <p>GARCH, GJR-GARCH and EGARCH estimated by maximum likelihood from scratch, cross-checked against the <span class="mono">arch</span> package. The project produces 18 years of out-of-sample S&amp;P 500 VaR and Expected Shortfall forecasts and runs them through Kupiec, Christoffersen, Basel traffic-light and Diebold–Mariano tests.</p>
+              <p class="result"><span class="mono">Result</span> Only filtered historical simulation passes every backtest. S&amp;P 500 volatility reacts almost only to bad news (leverage effect γ = 0.21, α = 0).</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/volatility-risk-models" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+
+          <article class="pcard reveal">
+            <a class="pcard__fig zoom" href="/assets/img/projects/options.jpg" data-caption="Heston model calibrated to 844 SPY option quotes: market implied volatilities and model smiles for six expiries.">
+              <picture><source srcset="/assets/img/projects/options.webp" type="image/webp"><img src="/assets/img/projects/options.jpg" width="1200" height="646" alt="Six panels of SPY implied-volatility smiles with the calibrated Heston model curves." loading="lazy"></picture>
+            </a>
+            <div class="pcard__body">
+              <p class="tag-row"><span class="tag tag--accent">Derivatives</span><span class="tag">Numerical methods</span></p>
+              <h4 class="h3 h3--sm">Option pricing engine &amp; Heston calibration</h4>
+              <p>Black–Scholes, binomial trees, Crank–Nicolson with PSOR for American options, and Monte Carlo with variance reduction and quasi-random numbers. The Heston model is priced three independent ways and calibrated to the live SPY volatility surface.</p>
+              <p class="result"><span class="mono">Result</span> Sobol QMC is about 500× more accurate than plain Monte Carlo. Heston fits SPY within 0.8 vol points, and its failure at short maturities shows the limits of the model.</p>
+              <a class="link-arrow" href="https://github.com/abhinav343/option-pricing-engine" target="_blank" rel="noopener">Code &amp; write-up</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB WORK -->
+    <section class="section" id="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">03 · Observing &amp; lab work</p>
+          <h2 id="lab-title" class="h2">From raw frames to <em>physical numbers</em></h2>
+          <p class="section__sub">Hands-on work from the IIST astronomy programme: detectors, photometry, X-ray pipelines and numerical astrophysics.</p>
+        </header>
+        <ul class="tiles">
+          <li class="tile reveal">
+            <span class="tile__k mono">Detectors</span>
+            <h3 class="h3 h3--xs">CCD characterisation</h3>
+            <p>Characterised the KAF-0401E CCD in IIST's SBIG ST-7XE camera: bias, read noise, dark current against temperature and exposure time, linearity, gain and charge-transfer efficiency.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile__k mono">Imaging</span>
+            <h3 class="h3 h3--xs">Orion Nebula (M42) in colour</h3>
+            <p>Bias and dark calibration, cosmic-ray removal, centroid-based alignment and stacking of U, B, V, R and I frames in IRAF, combined into the three-colour composite at the top of this page.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile__k mono">Photometry</span>
+            <h3 class="h3 h3--xs">HR diagram of M37</h3>
+            <p>Reduced B, V and R frames of the open cluster M37, calibrated against the standard star HD&nbsp;65079, estimated photometric errors, and compared the colour–magnitude diagram with published data.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile__k mono">X-ray</span>
+            <h3 class="h3 h3--xs">Swift XRT analysis</h3>
+            <p>Ran the Swift XRT pipeline in HEASoft to produce sky images, light curves and spectra in both photon-counting and windowed-timing modes.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile__k mono">Cosmology</span>
+            <h3 class="h3 h3--xs">Supernova cosmology (coursework)</h3>
+            <p>A first χ² fit of cosmological models to Supernova Cosmology Project distance moduli, which grew into the full Bayesian Pantheon+ project above.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile__k mono">Dynamics</span>
+            <h3 class="h3 h3--xs">Lagrange points</h3>
+            <p>Solved for the Lagrange points of the normalised restricted three-body problem, with the Earth–Moon system as the worked case.</p>
+          </li>
+        </ul>
+
+        <div class="xp reveal">
+          <h3 class="h4">Earlier software &amp; data projects</h3>
+          <div class="xp__item">
+            <div class="xp__when mono">B.Tech / IIT M</div>
+            <div>
+              <p class="xp__role"><strong>Taxi fare prediction</strong> <span class="muted">· Kaggle · scikit-learn</span></p>
+              <p>Regression with log and quantile transforms for skewed features; linear regression vs SGDRegressor tuned by grid and randomised search (R² = 0.94).</p>
+            </div>
+          </div>
+          <div class="xp__item">
+            <div class="xp__when mono">B.Tech / IIT M</div>
+            <div>
+              <p class="xp__role"><strong>Library management system</strong> <span class="muted">· Flask · Jinja2 · SQLite</span></p>
+              <p>Full-stack web app for issuing and managing e-books, with separate librarian and user workflows.</p>
+            </div>
+          </div>
+          <div class="xp__item">
+            <div class="xp__when mono">Jun – Jul 2023</div>
+            <div>
+              <p class="xp__role"><strong>Intern</strong>, The Learners: HP Case Study Competition <span class="muted">(with IIT Bombay)</span></p>
+              <p>Designed interactive preschool learning materials and data visualisations; web scraping, data preparation, and K-means and hierarchical clustering.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION + SKILLS -->
+    <section class="section section--alt" id="education" aria-labelledby="education-title">
+      <div class="wrap edu">
+        <div class="edu__col reveal">
+          <p class="eyebrow">04 · Education</p>
+          <h2 id="education-title" class="h2">Education</h2>
+          <ol class="timeline">
+            <li>
+              <span class="timeline__when mono">2025 – 2027</span>
+              <h3 class="h3 h3--xs">M.S. Astronomy and Astrophysics</h3>
+              <p class="timeline__where">Indian Institute of Space Science and Technology (IIST), Thiruvananthapuram</p>
+              <p class="muted">In progress. Courses: Radiative Processes, Galaxies and Extragalactic Astronomy, Cosmology, Stellar Structure and Evolution, Planetary Sciences, Computational Astrophysics, Astronomical Techniques.</p>
+            </li>
+            <li>
+              <span class="timeline__when mono">2021 – 2025</span>
+              <h3 class="h3 h3--xs">B.Tech Computer Science and Engineering</h3>
+              <p class="timeline__where">Noida Institute of Engineering and Technology, Greater Noida</p>
+              <p class="muted">CGPA 8.01 / 10</p>
+            </li>
+            <li>
+              <span class="timeline__when mono">2021 – 2025</span>
+              <h3 class="h3 h3--xs">B.S. Data Science and Applications</h3>
+              <p class="timeline__where">Indian Institute of Technology Madras (online degree)</p>
+              <p class="muted">CGPA 7.03 / 10</p>
+            </li>
+          </ol>
+          <p class="muted small">Also completed: Stanford CS229 Machine Learning, Harvard CS50, Data Structures, Algorithmic Toolbox, Object-Oriented Programming in Java, Linear Algebra, Probability and Statistics.</p>
+        </div>
+
+        <div class="edu__col reveal" aria-labelledby="skills-title">
+          <p class="eyebrow">05 · Skills</p>
+          <h2 id="skills-title" class="h2">Toolkit</h2>
+          <div class="skills">
+            <div><h3 class="skills__h mono">Programming</h3><ul class="chips"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>Git &amp; GitHub Actions</li></ul></div>
+            <div><h3 class="skills__h mono">Scientific Python</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>pandas</li><li>numba</li><li>Matplotlib</li><li>Astropy</li><li>statsmodels</li><li>scikit-learn</li><li>pytest</li></ul></div>
+            <div><h3 class="skills__h mono">Statistics</h3><ul class="chips"><li>MCMC</li><li>Nested sampling</li><li>Maximum likelihood (iminuit)</li><li>emcee</li><li>Bootstrap &amp; jackknife</li><li>Hypothesis testing</li><li>Multiple-testing control</li></ul></div>
+            <div><h3 class="skills__h mono">Quant finance</h3><ul class="chips"><li>GARCH models</li><li>VaR / ES backtesting</li><li>Option pricing</li><li>Monte Carlo &amp; QMC</li><li>PDE methods</li><li>Backtesting</li></ul></div>
+            <div><h3 class="skills__h mono">Astronomy</h3><ul class="chips"><li>IRAF</li><li>SAOImage DS9</li><li>HEASoft</li><li>Swift XRT pipeline</li><li>Photometry</li></ul></div>
+          </div>
+
+          <h3 class="h4 beyond__h">Beyond the lab</h3>
+          <ul class="beyond">
+            <li><span class="beyond__ic" aria-hidden="true">♞</span><div><strong>Chess</strong><span>Organiser, ShahMaat Chess Club (2021–2025). Rated around 1800 on Chess.com.</span></div></li>
+            <li><span class="beyond__ic" aria-hidden="true">✎</span><div><strong>Writing</strong><span>Editor and content writer, NIET Editorial Club (2022–2023).</span></div></li>
+            <li><span class="beyond__ic" aria-hidden="true">★</span><div><strong>Olympiads</strong><span>State winner, NSTSE. National level, Green Gold Olympiad.</span></div></li>
+            <li><span class="beyond__ic" aria-hidden="true">⌘</span><div><strong>Problem solving</strong><span>200+ problems solved on GeeksforGeeks and LeetCode.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__inner reveal">
+        <p class="eyebrow">06 · Contact</p>
+        <h2 id="contact-title" class="h2 h2--xl">Let's talk about <em>physics</em>, data, or chess.</h2>
+        <p class="contact__sub">I'm happy to hear about research positions, PhD opportunities, quantitative roles, or anything on this page.</p>
+        <div class="contact__actions">
+          <a class="btn btn--lg" href="mailto:gabhinav343@gmail.com">gabhinav343@gmail.com</a>
+          <button class="btn btn--ghost btn--lg" type="button" id="copy-email" data-email="gabhinav343@gmail.com">Copy email</button>
+        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/abhinav343" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+          <li><a href="/assets/docs/Abhinav_Gupta_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L17.5 8H14zM8 13h8v1.5H8zm0 3.5h8V18H8zm0-7h4V11H8z"/></svg>CV (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/abhinav-gupta-62361b24b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="year">2026</span> Abhinav Gupta</p>
+      <p class="muted">Header image: M42, my own three-colour composite. Project figures are from the linked repositories.</p>
+      <a href="#top" class="muted">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+    <button class="icon-btn lightbox__close" type="button" aria-label="Close">✕</button>
+    <img alt="">
+    <p class="lightbox__cap"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
