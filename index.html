@@ -108,7 +108,7 @@
           <ul class="hero__meta" aria-label="At a glance">
             <li><span class="k">Based in</span> Thiruvananthapuram, Kerala</li>
             <li><span class="k">Projects</span> 7 public, tested, reproducible</li>
-            <li><span class="k">Tools</span> Python, Bayesian &amp; Monte Carlo methods</li>
+            <li><span class="k">Tools</span> Python, statistics, astronomy software</li>
           </ul>
         </div>
         <figure class="hero__figure">
@@ -135,7 +135,7 @@
           <p class="eyebrow">01 · About</p>
           <h2 id="about-title" class="h2">A physicist with a <em>programmer's toolkit</em></h2>
           <p>I'm studying for a master's in Astronomy and Astrophysics at the <strong>Indian Institute of Space Science and Technology (IIST)</strong>, Thiruvananthapuram, where my research is in extragalactic radio astronomy. Before that I trained as a software engineer: a B.Tech in Computer Science and Engineering from NIET, Greater Noida, taken alongside IIT Madras's online B.S. in Data Science and Applications.</p>
-          <p>Most of what I enjoy sits where physics meets statistics. I write my own samplers and fitters, check them against exact results and published analyses, and report negative results when that's what the data say. The same habits carry over to finance, where a backtest that looks too good usually is.</p>
+          <p>Most of what I enjoy sits where physics meets statistics. The projects below are checked against exact solutions or published analyses wherever possible, and they report negative results when that's what the data say. The same habits carry over to finance, where a backtest that looks too good usually is.</p>
           <p>Away from the data, I play chess (around 1800 on Chess.com) and watch a lot of films.</p>
           <dl class="facts">
             <div><dt>Physics</dt><dd>Cosmology, particle physics, galaxies, statistical mechanics</dd></div>
@@ -164,7 +164,7 @@
             <div class="pcard__body">
               <p class="tag-row"><span class="tag tag--accent">Cosmology</span><span class="tag">Bayesian inference</span></p>
               <h4 class="h3 h3--sm">Bayesian cosmology with Pantheon+ supernovae</h4>
-              <p>An affine-invariant MCMC sampler and a nested sampler written from scratch, run on 1,590 Type Ia supernovae with the full systematic covariance. Four cosmologies are compared by Bayesian evidence.</p>
+              <p>Affine-invariant MCMC and nested sampling, implemented without external sampling libraries and run on 1,590 Type Ia supernovae with the full systematic covariance. Four cosmologies are compared by Bayesian evidence.</p>
               <p class="result"><span class="mono">Result</span> Ω<sub>m</sub> = 0.332 ± 0.018 and w = −0.90 ± 0.15, matching the published Pantheon+ analysis. The expansion started accelerating at z ≈ 0.59.</p>
               <a class="link-arrow" href="https://github.com/abhinav343/supernova-cosmology" target="_blank" rel="noopener">Code &amp; write-up</a>
             </div>
@@ -255,8 +255,8 @@
             <div class="pcard__body">
               <p class="tag-row"><span class="tag tag--accent">Risk management</span><span class="tag">Econometrics</span></p>
               <h4 class="h3 h3--sm">Volatility models &amp; VaR backtesting</h4>
-              <p>GARCH, GJR-GARCH and EGARCH estimated by maximum likelihood from scratch, cross-checked against the <span class="mono">arch</span> package. The project produces 18 years of out-of-sample S&amp;P 500 VaR and Expected Shortfall forecasts and runs them through Kupiec, Christoffersen, Basel traffic-light and Diebold–Mariano tests.</p>
-              <p class="result"><span class="mono">Result</span> Only filtered historical simulation passes every backtest. S&amp;P 500 volatility reacts almost only to bad news (leverage effect γ = 0.21, α = 0).</p>
+              <p>GARCH, GJR-GARCH and EGARCH estimated by maximum likelihood, cross-checked against the <span class="mono">arch</span> package. The project produces 18 years of out-of-sample S&amp;P 500 VaR and Expected Shortfall forecasts and runs them through Kupiec, Christoffersen, Basel traffic-light and Diebold–Mariano tests.</p>
+              <p class="result"><span class="mono">Result</span> Only filtered historical simulation passes every backtest at the 5% level, and not by much (p = 0.07). S&amp;P 500 volatility reacts almost only to bad news (leverage effect γ = 0.21, α = 0).</p>
               <a class="link-arrow" href="https://github.com/abhinav343/volatility-risk-models" target="_blank" rel="noopener">Code &amp; write-up</a>
             </div>
           </article>
@@ -269,7 +269,7 @@
               <p class="tag-row"><span class="tag tag--accent">Derivatives</span><span class="tag">Numerical methods</span></p>
               <h4 class="h3 h3--sm">Option pricing engine &amp; Heston calibration</h4>
               <p>Black–Scholes, binomial trees, Crank–Nicolson with PSOR for American options, and Monte Carlo with variance reduction and quasi-random numbers. The Heston model is priced three independent ways and calibrated to the live SPY volatility surface.</p>
-              <p class="result"><span class="mono">Result</span> Sobol QMC is about 500× more accurate than plain Monte Carlo. Heston fits SPY within 0.8 vol points, and its failure at short maturities shows the limits of the model.</p>
+              <p class="result"><span class="mono">Result</span> Sobol QMC is about 500× more accurate than plain Monte Carlo. Heston fits SPY with an RMSE of 0.8 vol points, several times the bid–ask spread; its failure at short maturities shows the limits of the model.</p>
               <a class="link-arrow" href="https://github.com/abhinav343/option-pricing-engine" target="_blank" rel="noopener">Code &amp; write-up</a>
             </div>
           </article>
@@ -378,11 +378,12 @@
           <p class="eyebrow">05 · Skills</p>
           <h2 id="skills-title" class="h2">Toolkit</h2>
           <div class="skills">
-            <div><h3 class="skills__h mono">Programming</h3><ul class="chips"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>Git &amp; GitHub Actions</li></ul></div>
-            <div><h3 class="skills__h mono">Scientific Python</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>pandas</li><li>numba</li><li>Matplotlib</li><li>Astropy</li><li>statsmodels</li><li>scikit-learn</li><li>pytest</li></ul></div>
-            <div><h3 class="skills__h mono">Statistics</h3><ul class="chips"><li>MCMC</li><li>Nested sampling</li><li>Maximum likelihood (iminuit)</li><li>emcee</li><li>Bootstrap &amp; jackknife</li><li>Hypothesis testing</li><li>Multiple-testing control</li></ul></div>
-            <div><h3 class="skills__h mono">Quant finance</h3><ul class="chips"><li>GARCH models</li><li>VaR / ES backtesting</li><li>Option pricing</li><li>Monte Carlo &amp; QMC</li><li>PDE methods</li><li>Backtesting</li></ul></div>
-            <div><h3 class="skills__h mono">Astronomy</h3><ul class="chips"><li>IRAF</li><li>SAOImage DS9</li><li>HEASoft</li><li>Swift XRT pipeline</li><li>Photometry</li></ul></div>
+            <div><h3 class="skills__h mono">Programming</h3><ul class="chips"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul></div>
+            <div><h3 class="skills__h mono">Scientific Python</h3><ul class="chips"><li>NumPy</li><li>SciPy</li><li>pandas</li><li>Matplotlib</li><li>Seaborn</li><li>scikit-learn</li><li>Jupyter</li></ul></div>
+            <div><h3 class="skills__h mono">Machine learning</h3><ul class="chips"><li>Regression</li><li>Classification</li><li>Clustering</li><li>Hyperparameter tuning</li><li>Tableau</li></ul></div>
+            <div><h3 class="skills__h mono">Astronomy</h3><ul class="chips"><li>IRAF</li><li>SAOImage DS9</li><li>HEASoft</li><li>Swift XRT pipeline</li></ul></div>
+            <div><h3 class="skills__h mono">Web &amp; databases</h3><ul class="chips"><li>Flask</li><li>Spring Boot</li><li>React</li><li>Node.js</li><li>SQLite</li></ul></div>
+            <div><h3 class="skills__h mono">Used in the projects above</h3><ul class="chips"><li>MCMC &amp; nested sampling</li><li>iminuit</li><li>emcee</li><li>numba</li><li>statsmodels</li><li>GARCH</li><li>Monte Carlo pricing</li><li>pytest</li></ul></div>
           </div>
 
           <h3 class="h4 beyond__h">Beyond the lab</h3>
