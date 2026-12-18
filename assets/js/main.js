@@ -1,280 +1,352 @@
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-  root.classList.add('js');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (sel) { return document.querySelector(sel); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function cssVar(name) {
-    return getComputedStyle(root).getPropertyValue(name).trim();
+  /* ---------- hero lenses ---------- */
+  var modes = [
+    { id: 'physics', label: 'Physics', bg: '#f1c04b', line: 'I fit models to the universe and report the error bars, even the embarrassing ones. Supernovae, CMS dimuons, dark-matter halos, Ising spins.' },
+    { id: 'ai', label: 'AI and data', bg: '#b5dad2', line: 'I train models and then check whether they learned anything, or just memorised the test set. Spoiler: check twice.' },
+    { id: 'films', label: 'Films', bg: '#f4c7cc', line: '2,049 films logged on Letterboxd, 298 of them with half a star. My bio there says “that nerd”. The evidence agrees.' }
+  ];
+  var mode = 'films';
+  function renderModes() {
+    var cur = modes.filter(function (m) { return m.id === mode; })[0];
+    $('#hero').style.background = cur.bg;
+    $('#modeLine').textContent = cur.line;
+    $('#modes').innerHTML = modes.map(function (m) {
+      return '<button class="chip" type="button" data-id="' + m.id + '" aria-pressed="' + (m.id === mode) + '">' + esc(m.label) + '</button>';
+    }).join('');
   }
+  $('#modes').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    mode = b.dataset.id; renderModes();
+  });
 
-  /* ---------- Year ---------- */
-  var y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
-
-  /* ---------- Theme ---------- */
-  var themeListeners = [];
-  var themeBtn = document.getElementById('theme-toggle');
-  function setTheme(t) {
-    root.setAttribute('data-theme', t);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#07080f' : '#f7f4ee');
-    try { localStorage.setItem('theme', t); } catch (e) {}
-    themeListeners.forEach(function (fn) { fn(); });
+  /* ---------- hot takes ---------- */
+  var takes = [
+    { bg: '#f4c7cc', text: 'Primer did time travel on about $7,000. Every film since has a budget problem, not a physics problem.' },
+    { bg: '#f1c04b', text: 'p = 0.049 is not a discovery. It is a mood.' },
+    { bg: '#b5dad2', text: 'Studio Ghibli is cheaper than therapy and the goldfish is better.' },
+    { bg: '#a8c9df', text: 'If your model scores 99%, your test set leaked. Go check.' },
+    { bg: '#f4a3b0', text: 'Every Wes Anderson film is a dollhouse with a sad dad inside, and I will watch all of them.' },
+    { bg: '#e7d3f2', text: 'Rounding π to 3 is the real dark energy.' },
+    { bg: '#f1c04b', text: 'Half of all “AI products” are a for-loop around someone else’s API.' },
+    { bg: '#b5dad2', text: 'Paint Drying deserves its five stars. Nothing has ever been more honest about its runtime.' }
+  ];
+  var take = 0, votes = {};
+  function renderTake() {
+    var t = takes[take], v = votes[take];
+    $('#take').style.background = t.bg;
+    $('#takeCount').textContent = 'take ' + (take + 1) + ' of ' + takes.length;
+    $('#takeText').textContent = '“' + t.text + '”';
+    $('#takeVerdict').textContent = v === 'agree' ? 'Noted. Excellent taste, working prior.' : v === 'fight' ? 'Bold. Bring data. I will bring a bootstrap interval.' : 'No verdict yet. Pick a side.';
+    var vals = Object.keys(votes).map(function (k) { return votes[k]; });
+    $('#agreeN').textContent = vals.filter(function (x) { return x === 'agree'; }).length;
+    $('#fightN').textContent = vals.filter(function (x) { return x === 'fight'; }).length;
   }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  $('#agree').addEventListener('click', function () { votes[take] = 'agree'; renderTake(); });
+  $('#fight').addEventListener('click', function () { votes[take] = 'fight'; renderTake(); });
+  $('#nextTake').addEventListener('click', function () { take = (take + 1) % takes.length; renderTake(); });
+
+  /* ---------- projects ---------- */
+  var tints = { physics: '#f1c04b', finance: '#a8c9df' };
+  var projects = [
+    { g: 'physics', genre: 'COSMOLOGY', title: 'Bayesian cosmology with Pantheon+', img: 'supernova', href: 'https://github.com/abhinav343/supernova-cosmology', plot: 'MCMC and nested sampling written from scratch, run on 1,590 Type Ia supernovae with full systematics.', ending: 'Ωm = 0.332 ± 0.018, w = −0.90 ± 0.15', review: 'The universe is accelerating. So is my laptop fan.' },
+    { g: 'physics', genre: 'PARTICLE PHYSICS', title: 'Dimuon resonances in CMS open data', img: 'dimuon', href: 'https://github.com/abhinav343/cms-dimuon-resonances', plot: 'Unbinned likelihood fits from J/ψ to the Z, plus a search for a new narrow resonance.', ending: 'ΓZ = 2.19 ± 0.22 GeV. No new particle, global p = 0.74', review: 'A thriller where the monster never shows up. Realistic.' },
+    { g: 'physics', genre: 'DARK MATTER', title: 'Dark-matter halos of 149 SPARC galaxies', img: 'sparc', href: 'https://github.com/abhinav343/sparc-dark-matter', plot: 'Bayesian NFW and cored halo fits to every rotation curve, nuisances marginalised.', ending: '71% of galaxies prefer cored halos, mostly dwarfs', review: 'Invisible lead actor. Still steals every scene.' },
+    { g: 'physics', genre: 'STAT MECH', title: 'Critical phenomena in the 2D Ising model', img: 'ising', href: 'https://github.com/abhinav343/ising-critical-phenomena', plot: 'Metropolis and Wolff in numba, finite-size scaling up to 96 × 96, checked against Onsager.', ending: 'Tc = 2.2703 ± 0.0009 (exact 2.2692)', review: 'Onsager wrote the ending in 1944. I just confirmed it.' },
+    { g: 'physics', genre: 'FLUIDS', title: 'LBM Flow Lab', img: 'lbm', href: 'https://github.com/abhinav343/lbm-flow-lab', plot: 'A tested 2D lattice-Boltzmann fluid solver in NumPy, checked against exact flows, then a vortex street behind a cylinder.', ending: 'Strouhal number extrapolates to 0.1675, within 1% of experiment', review: 'Vortex streets, no traffic.' },
+    { g: 'finance', genre: 'STAT ARB', title: 'Pairs trading, done honestly', img: 'statarb', href: 'https://github.com/abhinav343/pairs-trading-statarb', plot: 'Cointegration with FDR control, Kalman hedge ratios, walk-forward backtest with no look-ahead.', ending: 'No detectable edge. A null result, reported on purpose', review: 'Finance bros hate this one simple trick: honesty.' },
+    { g: 'finance', genre: 'RISK', title: 'Volatility models and VaR backtesting', img: 'volatility', href: 'https://github.com/abhinav343/volatility-risk-models', plot: 'GARCH family by maximum likelihood, 18 years of out-of-sample S&P 500 VaR and ES.', ending: 'Only filtered historical simulation passes every test (p = 0.07)', review: 'Markets react to bad news only. Relatable.' },
+    { g: 'finance', genre: 'DERIVATIVES', title: 'Option pricing engine and Heston calibration', img: 'options', href: 'https://github.com/abhinav343/option-pricing-engine', plot: 'Black–Scholes, trees, Crank–Nicolson, quasi-Monte Carlo, Heston priced three ways.', ending: 'Sobol QMC about 500× more accurate than plain Monte Carlo', review: 'Random numbers, but make them less random.' }
+  ];
+  var genre = 'all', ratings = {};
+  function renderProjects() {
+    $('#genres').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === genre)); });
+    $('#projects').innerHTML = projects.map(function (p, i) {
+      if (genre !== 'all' && p.g !== genre) return '';
+      var r = ratings[i] || 0, stars = '';
+      for (var n = 1; n <= 5; n++) stars += '<button type="button" data-p="' + i + '" data-n="' + n + '" class="' + (n <= r ? 'on' : '') + '" aria-label="Rate ' + n + ' of 5">★</button>';
+      return '<article class="card lift">' +
+        '<div class="card__pic"><picture><source srcset="/assets/img/projects/' + p.img + '.webp" type="image/webp"><img src="/assets/img/projects/' + p.img + '.jpg" alt="Figure from ' + esc(p.title) + '" loading="lazy"></picture><span class="card__genre">' + p.genre + '</span></div>' +
+        '<div class="card__body"><h3>' + esc(p.title) + '</h3><p class="card__plot">' + esc(p.plot) + '</p>' +
+        '<p class="card__end" style="background:' + tints[p.g] + '">Ending: ' + esc(p.ending) + '</p>' +
+        '<p class="card__review">“' + esc(p.review) + '”</p>' +
+        '<div class="card__foot"><div class="stars" role="group" aria-label="Rate ' + esc(p.title) + '">' + stars + '</div>' +
+        '<a class="card__code" href="' + p.href + '" target="_blank" rel="noopener">Code →</a></div></div></article>';
+    }).join('');
+  }
+  $('#genres').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; genre = b.dataset.id; renderProjects(); });
+  $('#projects').addEventListener('click', function (e) {
+    var b = e.target.closest('.stars button'); if (!b) return;
+    ratings[b.dataset.p] = +b.dataset.n; renderProjects();
+  });
+
+  /* ---------- gallery ---------- */
+  var G = window.GALLERY || { sky: [], screen: [] };
+  var lab = [
+    { src: '/assets/img/m42.webp', caption: 'M42, the Orion Nebula. My own colour composite from raw CCD frames.' },
+    { src: '/assets/img/projects/sparc.webp', caption: 'From the lab: rotation curves that refuse to fall off.' },
+    { src: '/assets/img/projects/supernova.webp', caption: 'From the lab: 1,590 supernovae saying the universe is speeding up.' },
+    { src: '/assets/img/projects/lbm.webp', caption: 'From the lab: a vortex street behind a cylinder.' },
+    { src: '/assets/img/projects/ising.webp', caption: 'From the lab: Ising spins near the critical point.' },
+    { src: '/assets/img/projects/dimuon.webp', caption: 'From the lab: every bump in the dimuon spectrum, named.' }
+  ];
+  var cards = [
+    { t: 'The Grand Budapest Hotel', y: '2014', bg: '#f4c7cc' }, { t: 'Sing Street', y: '2016', bg: '#a8c9df' },
+    { t: 'Dazed and Confused', y: '1993', bg: '#f1c04b' }, { t: 'A Clockwork Orange', y: '1971', bg: '#b5dad2' },
+    { t: 'Primer', y: '2004', bg: '#e7d3f2' }, { t: 'Perfect Days', y: '2023', bg: '#f3e3c3' },
+    { t: 'Inglourious Basterds', y: '2009', bg: '#f4a3b0' }, { t: 'Ponyo', y: '2008', bg: '#a8c9df' },
+    { t: 'Ship of Theseus', y: '2012', bg: '#f1c04b' }, { t: 'Asteroid City', y: '2023', bg: '#f4c7cc' },
+    { t: 'Whiplash', y: '2014', bg: '#b5dad2' }, { t: 'The Dark Knight', y: '2008', bg: '#e7d3f2' }
+  ];
+  function renderGallery() {
+    var sky = (G.sky || []).concat(lab);
+    $('#skyRoll').innerHTML = sky.map(function (s) {
+      return '<figure class="shot"><img src="' + esc(s.src) + '" alt="' + esc(s.caption) + '" loading="lazy"><figcaption>' + esc(s.caption) + '</figcaption></figure>';
+    }).join('');
+    var posters = (G.screen || []).map(function (s) {
+      return '<figure class="poster"><img src="' + esc(s.src) + '" alt="Poster: ' + esc(s.caption) + '" loading="lazy"><figcaption>' + esc(s.caption) + '</figcaption></figure>';
     });
-  }
-
-  /* ---------- Nav: scrolled state, mobile menu, scroll-spy ---------- */
-  var nav = document.querySelector('.nav');
-  function onScroll() { nav.classList.toggle('is-scrolled', window.scrollY > 24); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  var menuBtn = document.getElementById('menu-toggle');
-  var links = document.getElementById('nav-links');
-  function closeMenu() {
-    links.classList.remove('is-open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Open menu');
-  }
-  if (menuBtn && links) {
-    menuBtn.addEventListener('click', function () {
-      var open = links.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    var typo = cards.map(function (c) {
+      return '<figure class="poster"><div class="poster__card" style="background:' + c.bg + '"><small>Five stars from me</small><hr><b>' + esc(c.t) + '</b><span>' + c.y + '</span></div><figcaption>' + esc(c.t) + '</figcaption></figure>';
     });
-    links.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    $('#screenRoll').innerHTML = posters.concat(typo).join('');
   }
 
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var id = en.target.id;
-        navLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + id); });
+  /* ---------- favourites ---------- */
+  var favs = [
+    { title: 'Sing Street', year: '2016', bg: '#a8c9df', line: 'Start a band to impress a girl. Peak strategy. Zero notes.' },
+    { title: 'Dazed and Confused', year: '1993', bg: '#f1c04b', line: 'Nothing happens for 102 minutes and it is perfect. Like my weekends.' },
+    { title: 'The Grand Budapest Hotel', year: '2014', bg: '#fbf3e4', line: 'Symmetry, pastry and a lobby boy. The holy trinity.' },
+    { title: 'A Clockwork Orange', year: '1971', bg: '#b5dad2', line: 'Watch it once, think about it forever, recommend it to nobody.' }
+  ];
+  var flipped = {};
+  function renderFavs() {
+    $('#favs').innerHTML = favs.map(function (f, i) {
+      var on = !!flipped[i];
+      var inner = on ? '<small>My review, abridged</small><q>' + esc(f.line) + '</q>'
+                     : '<small>A favourite</small><hr><b>' + esc(f.title) + '</b><span>' + f.year + '</span>';
+      return '<button class="fav lift" type="button" data-i="' + i + '" aria-pressed="' + on + '" aria-label="' + esc(f.title) + ', tap to flip" style="background:' + f.bg + '">' + inner + '</button>';
+    }).join('');
+  }
+  $('#favs').addEventListener('click', function (e) { var b = e.target.closest('.fav'); if (!b) return; var i = b.dataset.i; flipped[i] = !flipped[i]; renderFavs(); $('#favs').querySelector('[data-i="' + i + '"]').focus(); });
+
+  /* ---------- review roulette (my real Letterboxd reviews) ---------- */
+  var reviews = [
+    { film: 'Primer (2004)', stars: '★★★★★', text: 'Two guys invent time travel and their immediate reactions are to play the stock market and punch a guy in the face.' },
+    { film: 'Final Destination 2 (2003)', stars: '★★★½', text: 'think of all the insurance money' },
+    { film: 'Ponyo (2008)', stars: '★★★★★', text: 'best goldfish everrr...' },
+    { film: 'Challengers (2024)', stars: '★★★★½', text: 'Whiplash lite with a tinge of Saltburn' },
+    { film: 'Paranormal Activity: The Ghost Dimension (2015)', stars: '★½', text: 'at least the couples are getting smarter' },
+    { film: 'Whisper of the Heart (1995)', stars: '★★★★½', text: 'I envy moon.' },
+    { film: 'Final Destination Bloodlines (2025)', stars: '★★★', text: 'this death guy seems kinda creative' },
+    { film: 'The Founder (2016)', stars: '★★★★', text: 'a film about monologues and milkshake machine' },
+    { film: 'My Neighbor Totoro (1988)', stars: '★★★★★', text: 'Studio ghibli = Therapy' },
+    { film: 'Paranormal Activity: The Marked Ones (2014)', stars: '★★½', text: 'this doesn’t make sense, but then again none of them ever did' },
+    { film: 'Shiva Baby (2020)', stars: '★★★★', text: 'perfect amounts of unhinged and chaotic' },
+    { film: 'Handsome Devil (2016)', stars: '★★★★', text: 'I swear to god, at this time I have never watched a bad irish film.' },
+    { film: 'Election (1999)', stars: '★★★★', text: 'promise, progress, peanut' },
+    { film: 'A Quiet Place (2018)', stars: '★★★', text: 'speechless' },
+    { film: 'The Apartment (1960)', stars: '★★★★★', text: 'this movie is great, everythingwise' }
+  ];
+  var rev = 0;
+  function renderRev() {
+    var r = reviews[rev];
+    $('#revText').textContent = '“' + r.text + '”';
+    $('#revFilm').innerHTML = esc(r.film) + ' <span>' + r.stars + '</span>';
+    $('#revCount').textContent = (rev + 1) + ' of ' + reviews.length;
+  }
+  $('#spin').addEventListener('click', function () { rev = (rev + 1) % reviews.length; renderRev(); });
+
+  /* ---------- recommended viewing ---------- */
+  var moods = [
+    { id: 'brain', label: 'Brain melters', bg: '#a8c9df', line: 'Films that need a whiteboard. I own one.', films: [
+      ['Primer', '2004', '★★★★★', 'Time travel made for about the price of a used car. Bring a flowchart.'],
+      ['Tenet', '2020', '★★★★★', 'Entropy runs backwards and so does the dialogue. I loved every second.'],
+      ['The Prestige', '2006', '★★★★★', 'Are you watching closely? You were not. Nobody was.'],
+      ['Eternal Sunshine of the Spotless Mind', '2004', '★★★★★', 'Memory deletion as a breakup strategy. Peer review pending.'] ] },
+    { id: 'ghibli', label: 'Ghibli therapy', bg: '#b5dad2', line: 'Cheaper than therapy, better food.', films: [
+      ['Ponyo', '2008', '★★★★★', 'Best goldfish ever. This is not up for debate.'],
+      ['My Neighbor Totoro', '1988', '★★★★★', 'A giant fluffy forest spirit waits for the bus. Same, buddy.'],
+      ['Howl’s Moving Castle', '2004', '★★★★★', 'A castle with legs and a wizard with hair problems.'],
+      ['Whisper of the Heart', '1995', '★★★★½', 'A girl, a library card and a cat on a train. I envy moon.'] ] },
+    { id: 'wes', label: 'Wes symmetry', bg: '#f4c7cc', line: 'Centred, pastel, and somebody has a sad dad.', films: [
+      ['The Grand Budapest Hotel', '2014', '★★★★★', 'Symmetry, pastry and a lobby boy. The holy trinity.'],
+      ['Asteroid City', '2023', '★★★★★', 'An alien shows up and the grief stays exactly where it was.'],
+      ['Isle of Dogs', '2018', '★★★★★', 'Stop-motion dogs with better dialogue than most humans.'],
+      ['The French Dispatch', '2021', '★★★★★', 'A magazine you can watch. Footnotes included.'] ] },
+    { id: 'desi', label: 'Desi gems', bg: '#f1c04b', line: 'For when the half-star 90s rewatches wear off.', films: [
+      ['Ship of Theseus', '2012', '★★★★★', 'A philosophy exam that somehow makes you cry.'],
+      ['Gangs of Wasseypur', '2012', '★★★★★', 'Five hours, three generations, zero chill.'],
+      ['Zindagi Na Milegi Dobara', '2011', '★★★★', 'Three friends, one road trip, several life crises in Spain.'] ] },
+    { id: 'nerd', label: 'Nerd fuel', bg: '#e7d3f2', line: 'Physics-adjacent. Do not check the maths.', films: [
+      ['Project Hail Mary', '2026', '★★★★★', 'A teacher saves the sun with lab skills and a rock friend.'],
+      ['Dune: Part Two', '2024', '★★★★★', 'Sand, worms and a very loud foghorn of a score.'],
+      ['Flow', '2024', '★★★★★', 'A cat, a flood, no dialogue. Still the best acting of the year.'],
+      ['Your Name.', '2016', '★★★★★', 'A comet, a body swap and the most beautiful sky ever drawn.'] ] },
+    { id: 'cry', label: 'Quietly wrecked', bg: '#f4a3b0', line: 'Films that leave you sitting through the credits.', films: [
+      ['Perfect Days', '2023', '★★★★★', 'A man cleans toilets in Tokyo and is happier than all of us.'],
+      ['The Apartment', '1960', '★★★★★', 'Great, everythingwise. My words, and I stand by them.'],
+      ['Monster', '2023', '★★★★★', 'Same story three times. You are wrong about it twice.'],
+      ['Sing Street', '2016', '★★★★★', 'Start a band to impress a girl. Peak strategy.'] ] }
+  ];
+  var mood = 'brain';
+  function renderMoods() {
+    var cur = moods.filter(function (m) { return m.id === mood; })[0];
+    $('#moods').innerHTML = moods.map(function (m) {
+      return '<button class="chip" type="button" data-id="' + m.id + '" aria-pressed="' + (m.id === mood) + '" style="background:' + m.bg + '">' + esc(m.label) + '</button>';
+    }).join('');
+    $('#moodLine').textContent = cur.line;
+    $('#recs').innerHTML = cur.films.map(function (f) {
+      return '<article class="rec lift" style="background:' + cur.bg + '"><span>' + f[1] + ' · <em>' + f[2] + '</em></span><h3>' + esc(f[0]) + '</h3><p>' + esc(f[3]) + '</p></article>';
+    }).join('');
+  }
+  $('#moods').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; mood = b.dataset.id; renderMoods(); });
+
+  /* ---------- physics shelf ---------- */
+  var books = [
+    ['Feynman Lectures', 'The Feynman Lectures on Physics', 'Richard Feynman, Robert Leighton, Matthew Sands', 'All levels · three volumes', '#a3243b', '#fbf3e4', 250, 'Three volumes of a man having more fun with physics than you are.', 'you want to understand why, not just how.'],
+    ['Kleppner & Kolenkow', 'An Introduction to Mechanics', 'Daniel Kleppner, Robert Kolenkow', 'First year', '#f1c04b', '#2b1a2e', 220, 'Blocks on inclines, but emotionally devastating.', 'you think you already know mechanics.'],
+    ['Taylor', 'Classical Mechanics', 'John R. Taylor', 'Undergraduate', '#b5dad2', '#2b1a2e', 205, 'The kind older sibling of Goldstein.', 'you want Lagrangians without tears.'],
+    ['Goldstein', 'Classical Mechanics', 'Herbert Goldstein, Charles Poole, John Safko', 'Graduate', '#2b1a2e', '#fbf3e4', 255, 'Lagrangians until you start dreaming in them.', 'Taylor felt too kind.'],
+    ['Griffiths E&M', 'Introduction to Electrodynamics', 'David J. Griffiths', 'Undergraduate', '#f4c7cc', '#2b1a2e', 235, 'Made a whole generation say del cross with confidence.', 'Maxwell keeps winning arguments with you.'],
+    ['Griffiths QM', 'Introduction to Quantum Mechanics', 'David J. Griffiths, Darrell F. Schroeter', 'Undergraduate', '#a8c9df', '#2b1a2e', 225, 'Shut up and calculate, but politely, with footnotes.', 'you want the first honest look at a wavefunction.'],
+    ['Sakurai', 'Modern Quantum Mechanics', 'J. J. Sakurai, Jim Napolitano', 'Graduate', '#5b2b74', '#fbf3e4', 245, 'Bra-ket boot camp. Starts with Stern–Gerlach and never lets go.', 'Griffiths QM felt like a warm-up.'],
+    ['Schroeder', 'An Introduction to Thermal Physics', 'Daniel V. Schroeder', 'Undergraduate', '#f4a3b0', '#2b1a2e', 210, 'Entropy, explained before it wins.', 'stat mech has always felt like magic.'],
+    ['Kittel', 'Introduction to Solid State Physics', 'Charles Kittel', 'Undergraduate', '#1f6b5c', '#fbf3e4', 230, 'Phonons, bands and Fermi surfaces. Crystals have feelings too.', 'you want to know why copper conducts and glass does not.'],
+    ['Carroll GR', 'Spacetime and Geometry', 'Sean M. Carroll', 'Graduate', '#e7d3f2', '#2b1a2e', 240, 'General relativity without crying. Mostly.', 'you want curved spacetime with a friendly narrator.'],
+    ['Carroll & Ostlie', 'An Introduction to Modern Astrophysics', 'Bradley W. Carroll, Dale A. Ostlie', 'Undergraduate', '#d99a2b', '#2b1a2e', 262, 'A doorstop that covers everything above your head.', 'you want one book for the whole sky.'],
+    ['Bevington', 'Data Reduction and Error Analysis for the Physical Sciences', 'Philip R. Bevington, D. Keith Robinson', 'Every lab, forever', '#fbf3e4', '#2b1a2e', 215, 'Error bars: the origin story.', 'your plot has points but no uncertainties.']
+  ];
+  var book = 0;
+  function renderShelf() {
+    $('#shelf').innerHTML = books.map(function (b, i) {
+      return '<button class="spine" type="button" data-i="' + i + '" aria-pressed="' + (i === book) + '" aria-label="' + esc(b[1] + ' by ' + b[2]) + '" style="height:' + b[6] + 'px;background:' + b[4] + ';color:' + b[5] + '"><span>' + esc(b[0]) + '</span></button>';
+    }).join('');
+    var b = books[book];
+    $('#bookLevel').textContent = b[3];
+    $('#bookTitle').textContent = b[1];
+    $('#bookAuthor').textContent = b[2];
+    $('#bookReview').textContent = '“' + b[7] + '”';
+    $('#bookIf').textContent = 'Read it if: ' + b[8];
+  }
+  $('#shelf').addEventListener('click', function (e) { var b = e.target.closest('.spine'); if (!b) return; book = +b.dataset.i; renderShelf(); $('#shelf').querySelector('[data-i="' + book + '"]').focus(); });
+
+  /* ---------- jukebox: four tiny original tunes, synthesised live ---------- */
+  var tracks = [
+    { id: 'lobby', side: 'SIDE A · 3/4 TIME', name: 'Lobby Boy Waltz', bg: '#f4c7cc', note: 'Pastel strings energy for a very symmetrical hotel.' },
+    { id: 'horse', side: 'SIDE B · SLOW', name: 'Sad Horse Lounge', bg: '#a8c9df', note: 'A washed-up sitcom star stares at a pool. Jazz chords.' },
+    { id: 'organ', side: 'SIDE C · DRONE', name: 'Tesseract Organ', bg: '#e7d3f2', note: 'Big organ chords for floating behind a bookshelf in 5D.' },
+    { id: 'garage', side: 'SIDE D · FAST', name: 'Garage Band, Dublin', bg: '#f1c04b', note: 'Four chords and one loud boy trying to impress someone.' }
+  ];
+  var ctx = null, bus = null, timer = null, playing = null;
+  function stopAudio() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (bus) { try { bus.disconnect(); } catch (e) {} bus = null; }
+    playing = null; renderTracks();
+  }
+  function play(t) {
+    stopAudio();
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') ctx.resume();
+    bus = ctx.createGain(); bus.gain.value = 0.18; bus.connect(ctx.destination);
+    var out = bus, t0 = ctx.currentTime + 0.05;
+    function f(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function note(m, at, dur, wave, vol, attack, release) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), s = t0 + at;
+      o.type = wave; o.frequency.value = f(m);
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.exponentialRampToValueAtTime(vol, s + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + dur + release);
+      o.connect(g); g.connect(out); o.start(s); o.stop(s + dur + release + 0.05);
+    }
+    var len = 0, beat, chords, tune;
+    if (t === 'lobby') {
+      beat = 0.4;
+      chords = [[50, 62, 66, 69], [55, 59, 62, 67], [57, 61, 64, 69], [50, 62, 66, 69], [47, 59, 62, 66], [55, 59, 62, 67], [57, 61, 64, 67], [50, 62, 66, 69]];
+      tune = [74, 78, 81, 79, 76, 74, 76, 73, 69, 71, 74, 78, 76, 73, 74, 0];
+      chords.forEach(function (c, i) {
+        var b = i * 3 * beat;
+        note(c[0] - 12, b, beat * 0.9, 'triangle', 0.5, 0.01, 0.2);
+        [1, 2].forEach(function (k) { note(c[1], b + k * beat, beat * 0.4, 'triangle', 0.25, 0.01, 0.1); note(c[2], b + k * beat, beat * 0.4, 'triangle', 0.25, 0.01, 0.1); });
+        var m1 = tune[(i * 2) % tune.length], m2 = tune[(i * 2 + 1) % tune.length];
+        if (m1) note(m1, b, beat * 1.8, 'sine', 0.35, 0.02, 0.3);
+        if (m2) note(m2, b + 2 * beat, beat * 0.9, 'sine', 0.3, 0.02, 0.3);
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navLinks.forEach(function (a) {
-      var s = document.querySelector(a.getAttribute('href'));
-      if (s) spy.observe(s);
-    });
-  }
-
-  /* ---------- Reveal on scroll ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); }
+      len = chords.length * 3 * beat + 1;
+    } else if (t === 'horse') {
+      beat = 0.85;
+      chords = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65], [57, 60, 64, 67], [50, 53, 57, 60], [52, 56, 59, 62], [57, 60, 64, 69]];
+      tune = [76, 72, 71, 69, 74, 72, 76, 0, 77, 76, 74, 72, 71, 68, 69, 0];
+      chords.forEach(function (c, i) {
+        var b = i * 2 * beat;
+        c.forEach(function (m, k) { note(m, b + k * 0.06, beat * 1.6, 'sine', 0.22, 0.01, 0.8); });
+        note(c[0] - 12, b, beat * 1.8, 'sine', 0.35, 0.01, 0.6);
+        if (tune[i * 2]) note(tune[i * 2], b + 0.1, beat * 0.9, 'triangle', 0.3, 0.005, 0.6);
+        if (tune[i * 2 + 1]) note(tune[i * 2 + 1], b + beat, beat * 0.9, 'triangle', 0.26, 0.005, 0.6);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    reveals.forEach(function (el) { ro.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
-  /* ---------- Toast & copy email ---------- */
-  var toast = document.getElementById('toast');
-  var toastTimer;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
-  }
-  var copyBtn = document.getElementById('copy-email');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var email = copyBtn.getAttribute('data-email');
-      var done = function () { showToast('Email copied to clipboard'); };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(email).then(done, function () { window.prompt('Copy my email:', email); });
-      } else {
-        window.prompt('Copy my email:', email);
-      }
-    });
-  }
-
-  /* ---------- Lightbox ---------- */
-  var lb = document.getElementById('lightbox');
-  if (lb && typeof lb.showModal === 'function') {
-    var lbImg = lb.querySelector('img');
-    var lbCap = lb.querySelector('.lightbox__cap');
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a.zoom');
-      if (!a) return;
-      e.preventDefault();
-      lbImg.src = a.getAttribute('href');
-      var cap = a.getAttribute('data-caption') || '';
-      lbImg.alt = cap;
-      lbCap.textContent = cap;
-      lb.showModal();
-    });
-    lb.querySelector('.lightbox__close').addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
-  }
-
-  /* ---------- Starfield ---------- */
-  (function starfield() {
-    var c = document.getElementById('sky');
-    if (!c) return;
-    var ctx = c.getContext('2d');
-    var stars = [], w = 0, h = 0, dpr = 1, raf = null, visible = true;
-
-    function seed() {
-      var rect = c.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width; h = rect.height;
-      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(420, (w * h) / 3600));
-      stars = [];
-      for (var i = 0; i < n; i++) {
-        var big = Math.random() < 0.06;
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: big ? 0.9 + Math.random() * 0.9 : 0.3 + Math.random() * 0.7,
-          a: 0.25 + Math.random() * 0.65,
-          tw: 0.4 + Math.random() * 1.6,
-          ph: Math.random() * Math.PI * 2,
-          warm: Math.random() < 0.18
-        });
-      }
-    }
-
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        var a = reduceMotion ? s.a : s.a * (0.65 + 0.35 * Math.sin(t * 0.001 * s.tw + s.ph));
-        ctx.globalAlpha = a;
-        ctx.fillStyle = s.warm ? '#f8d9a8' : '#e9e6ff';
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop(t) {
-      draw(t);
-      if (visible && !reduceMotion) raf = requestAnimationFrame(loop);
-    }
-
-    seed();
-    draw(0);
-    if (!reduceMotion) raf = requestAnimationFrame(loop);
-
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { seed(); draw(performance.now()); }, 150);
-    });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        visible = en[0].isIntersecting;
-        if (visible && !reduceMotion && !raf) raf = requestAnimationFrame(loop);
-        if (!visible && raf) { cancelAnimationFrame(raf); raf = null; }
-      }).observe(c);
-    }
-  })();
-
-  /* ---------- Live 2D Ising model (checkerboard Metropolis) ---------- */
-  (function ising() {
-    var canvas = document.getElementById('ising-canvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var L = canvas.width, N = L * L;
-    var spins = new Int8Array(N);
-    var img = ctx.createImageData(L, L);
-    var slider = document.getElementById('s-temp');
-    var oT = document.getElementById('o-temp'), oM = document.getElementById('o-mag'), oE = document.getElementById('o-en');
-    var playBtn = document.getElementById('sim-play');
-    var T = +slider.value, running = !reduceMotion, visible = false, raf = null;
-    var a4 = 0, a8 = 0;
-
-    function setT(v) {
-      T = v;
-      a4 = Math.exp(-4 / T); a8 = Math.exp(-8 / T);
-      oT.textContent = T.toFixed(2);
-      var pc = (T - slider.min) / (slider.max - slider.min) * 100;
-      slider.style.setProperty('--p', pc + '%');
-    }
-    function randomise() { for (var i = 0; i < N; i++) spins[i] = Math.random() < 0.5 ? 1 : -1; draw(); }
-    function cold() { for (var i = 0; i < N; i++) spins[i] = 1; draw(); }
-
-    function sweep() {
-      for (var parity = 0; parity < 2; parity++) {
-        for (var y = 0; y < L; y++) {
-          var up = ((y + L - 1) % L) * L, down = ((y + 1) % L) * L, row = y * L;
-          for (var x = (y + parity) & 1; x < L; x += 2) {
-            var i = row + x;
-            var nn = spins[up + x] + spins[down + x] + spins[row + (x + 1) % L] + spins[row + (x + L - 1) % L];
-            var de = 2 * spins[i] * nn;
-            if (de <= 0 || (de === 4 && Math.random() < a4) || (de === 8 && Math.random() < a8)) spins[i] = -spins[i];
-          }
-        }
-      }
-    }
-
-    function colours() {
-      var dark = root.getAttribute('data-theme') === 'dark';
-      return dark ? [[244, 183, 96], [17, 19, 34]] : [[181, 101, 29], [247, 244, 238]];
-    }
-
-    function draw() {
-      var c = colours(), d = img.data, m = 0, e = 0;
-      for (var i = 0; i < N; i++) {
-        var s = spins[i], col = s > 0 ? c[0] : c[1], k = 4 * i;
-        d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = 255;
-        m += s;
-        var x = i % L, y = (i - x) / L;
-        e -= s * (spins[y * L + (x + 1) % L] + spins[((y + 1) % L) * L + x]);
-      }
-      ctx.putImageData(img, 0, 0);
-      oM.textContent = (m / N).toFixed(2);
-      oE.textContent = (e / N).toFixed(2);
-    }
-
-    function loop() {
-      if (running && visible) {
-        sweep(); sweep();
-        draw();
-        raf = requestAnimationFrame(loop);
-      } else {
-        raf = null;
-      }
-    }
-    function kick() { if (!raf && running && visible) raf = requestAnimationFrame(loop); }
-
-    slider.addEventListener('input', function () { setT(+slider.value); });
-    document.getElementById('sim-hot').addEventListener('click', randomise);
-    document.getElementById('sim-cold').addEventListener('click', cold);
-    document.getElementById('sim-tc').addEventListener('click', function () { slider.value = 2.269; setT(2.269); });
-    playBtn.addEventListener('click', function () {
-      running = !running;
-      playBtn.textContent = running ? 'Pause' : 'Play';
-      kick();
-    });
-    playBtn.textContent = running ? 'Pause' : 'Play';
-    themeListeners.push(draw);
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; kick(); }).observe(canvas);
+      len = chords.length * 2 * beat + 2;
+    } else if (t === 'organ') {
+      var step = 2.4;
+      chords = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [40, 55, 59, 64], [45, 57, 60, 64], [43, 55, 59, 62], [41, 53, 57, 60], [45, 57, 64, 69]];
+      chords.forEach(function (c, i) {
+        var b = i * step;
+        c.forEach(function (m) { note(m, b, step * 0.95, 'sine', 0.18, 0.4, 0.6); note(m + 12, b, step * 0.95, 'triangle', 0.06, 0.5, 0.6); });
+        for (var k = 0; k < 8; k++) note(c[1 + (k % 3)] + 12, b + k * (step / 8), 0.12, 'sine', 0.08, 0.005, 0.15);
+      });
+      len = chords.length * step + 1.5;
     } else {
-      visible = true;
+      beat = 0.21;
+      var prog = [[55, 59, 62], [50, 54, 57], [52, 55, 59], [48, 52, 55]];
+      var riff = [79, 79, 81, 83, 81, 79, 76, 78, 74, 74, 76, 78, 79, 78, 74, 0];
+      for (var r = 0; r < 2; r++) prog.forEach(function (c, i) {
+        var b = (r * 4 + i) * 8 * beat;
+        for (var k = 0; k < 8; k++) {
+          note(c[0] - 12, b + k * beat, beat * 0.7, 'square', 0.12, 0.005, 0.05);
+          if (k % 2 === 0) c.forEach(function (m) { note(m, b + k * beat, beat * 0.5, 'sawtooth', 0.045, 0.005, 0.05); });
+        }
+        for (var q = 0; q < 4; q++) { var m = riff[(i * 4 + q) % riff.length]; if (m) note(m, b + q * 2 * beat, beat * 1.6, 'square', 0.09, 0.005, 0.08); }
+      });
+      len = 8 * 8 * beat + 0.8;
     }
-    setT(T);
-    randomise();
-    kick();
-  })();
+    playing = t; renderTracks();
+    timer = setTimeout(stopAudio, len * 1000);
+  }
+  function renderTracks() {
+    $('#tracks').innerHTML = tracks.map(function (t) {
+      var on = playing === t.id;
+      return '<button class="track lift" type="button" data-id="' + t.id + '" aria-pressed="' + on + '" style="background:' + t.bg + '"><small>' + t.side + '</small><b>' + esc(t.name) + '</b><span>' + esc(t.note) + '</span><em>' + (on ? 'Playing… press to stop' : 'Press to play') + '</em></button>';
+    }).join('');
+    var cur = tracks.filter(function (t) { return t.id === playing; })[0];
+    $('#now').innerHTML = cur
+      ? (reduceMotion ? '' : '<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>') + '<p><strong>Now playing:</strong> ' + esc(cur.name) + '</p><button class="btn btn--sm" type="button" id="stop">Stop</button>'
+      : '<p style="color:#5a4a5c">Turn your sound on and press a record.</p>';
+  }
+  $('#tracks').addEventListener('click', function (e) {
+    var b = e.target.closest('.track'); if (!b) return;
+    if (playing === b.dataset.id) stopAudio(); else play(b.dataset.id);
+  });
+  $('#now').addEventListener('click', function (e) { if (e.target.id === 'stop') stopAudio(); });
+
+  /* ---------- confidence dial ---------- */
+  function renderDial() {
+    var sg = parseFloat($('#sigma').value);
+    $('#sigmaLabel').textContent = sg.toFixed(1) + 'σ';
+    $('#sigmaVerdict').textContent = sg < 1 ? 'Claim: “my code works”. Status: works on my machine.' :
+      sg < 2 ? 'Claim: “this film is underrated”. Status: one friend agrees.' :
+      sg < 3 ? 'Claim: “I can explain the ending of Primer”. Status: please bring a flowchart.' :
+      sg < 5 ? 'Claim: “it’s evidence”. Status: looks real, still not a press release.' :
+      'Claim: “discovery”. Status: 5σ. Now we can tweet about it.';
+  }
+  $('#sigma').addEventListener('input', renderDial);
+
+  renderModes(); renderTake(); renderProjects(); renderGallery(); renderFavs(); renderRev();
+  renderMoods(); renderShelf(); renderTracks(); renderDial();
+  var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();
