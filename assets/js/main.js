@@ -12,9 +12,18 @@
     { id: 'films', label: 'Films', bg: '#f4c7cc', line: '2,049 films logged on Letterboxd, 298 of them with half a star. My bio there says “that nerd”. The evidence agrees.' }
   ];
   var mode = 'films';
+  var small = window.matchMedia('(max-width: 760px)').matches ? '-sm' : '';
+  function showSky(id) { // one tint of the black hole per lens, loaded the first time it is picked
+    var sky = $('#sky'), el = sky.querySelector('[data-id="' + id + '"]');
+    function on() { sky.querySelectorAll('i').forEach(function (n) { n.classList.toggle('on', n.dataset.id === mode); }); }
+    if (el) return on();
+    var src = 'assets/img/bg/hero-' + id + small + '.webp', img = new Image();
+    el = document.createElement('i'); el.dataset.id = id; el.style.backgroundImage = 'url(' + src + ')'; sky.appendChild(el);
+    img.onload = function () { requestAnimationFrame(on); }; img.src = src;
+  }
   function renderModes() {
     var cur = modes.filter(function (m) { return m.id === mode; })[0];
-    $('#hero').style.background = cur.bg;
+    showSky(cur.id);
     $('#modeLine').textContent = cur.line;
     $('#modes').innerHTML = modes.map(function (m) {
       return '<button class="chip" type="button" data-id="' + m.id + '" aria-pressed="' + (m.id === mode) + '">' + esc(m.label) + '</button>';
@@ -71,7 +80,7 @@
       var r = ratings[i] || 0, stars = '';
       for (var n = 1; n <= 5; n++) stars += '<button type="button" data-p="' + i + '" data-n="' + n + '" class="' + (n <= r ? 'on' : '') + '" aria-label="Rate ' + n + ' of 5">★</button>';
       return '<article class="card lift">' +
-        '<div class="card__pic"><picture><source srcset="/assets/img/projects/' + p.img + '.webp" type="image/webp"><img src="/assets/img/projects/' + p.img + '.jpg" alt="Figure from ' + esc(p.title) + '" loading="lazy"></picture><span class="card__genre">' + p.genre + '</span></div>' +
+        '<div class="card__pic"><picture><source srcset="assets/img/projects/' + p.img + '.webp" type="image/webp"><img src="assets/img/projects/' + p.img + '.jpg" alt="Figure from ' + esc(p.title) + '" loading="lazy"></picture><span class="card__genre">' + p.genre + '</span></div>' +
         '<div class="card__body"><h3>' + esc(p.title) + '</h3><p class="card__plot">' + esc(p.plot) + '</p>' +
         '<p class="card__end" style="background:' + tints[p.g] + '">Ending: ' + esc(p.ending) + '</p>' +
         '<p class="card__review">“' + esc(p.review) + '”</p>' +
@@ -88,12 +97,12 @@
   /* ---------- gallery ---------- */
   var G = window.GALLERY || { sky: [], screen: [] };
   var lab = [
-    { src: '/assets/img/m42.webp', caption: 'M42, the Orion Nebula. My own colour composite from raw CCD frames.' },
-    { src: '/assets/img/projects/sparc.webp', caption: 'From the lab: rotation curves that refuse to fall off.' },
-    { src: '/assets/img/projects/supernova.webp', caption: 'From the lab: 1,590 supernovae saying the universe is speeding up.' },
-    { src: '/assets/img/projects/lbm.webp', caption: 'From the lab: a vortex street behind a cylinder.' },
-    { src: '/assets/img/projects/ising.webp', caption: 'From the lab: Ising spins near the critical point.' },
-    { src: '/assets/img/projects/dimuon.webp', caption: 'From the lab: every bump in the dimuon spectrum, named.' }
+    { src: 'assets/img/m42.webp', caption: 'M42, the Orion Nebula. My own colour composite from raw CCD frames.' },
+    { src: 'assets/img/projects/sparc.webp', caption: 'From the lab: rotation curves that refuse to fall off.' },
+    { src: 'assets/img/projects/supernova.webp', caption: 'From the lab: 1,590 supernovae saying the universe is speeding up.' },
+    { src: 'assets/img/projects/lbm.webp', caption: 'From the lab: a vortex street behind a cylinder.' },
+    { src: 'assets/img/projects/ising.webp', caption: 'From the lab: Ising spins near the critical point.' },
+    { src: 'assets/img/projects/dimuon.webp', caption: 'From the lab: every bump in the dimuon spectrum, named.' }
   ];
   var cards = [
     { t: 'The Grand Budapest Hotel', y: '2014', bg: '#f4c7cc' }, { t: 'Sing Street', y: '2016', bg: '#a8c9df' },
@@ -108,20 +117,93 @@
     $('#skyRoll').innerHTML = sky.map(function (s) {
       return '<figure class="shot"><img src="' + esc(s.src) + '" alt="' + esc(s.caption) + '" loading="lazy"><figcaption>' + esc(s.caption) + '</figcaption></figure>';
     }).join('');
-    var posters = (G.screen || []).map(function (s) {
-      return '<figure class="poster"><img src="' + esc(s.src) + '" alt="Poster: ' + esc(s.caption) + '" loading="lazy"><figcaption>' + esc(s.caption) + '</figcaption></figure>';
+    var prints = (G.posters || []).map(function (s) {
+      var base = 'assets/img/posters/' + s.id;
+      return '<button type="button" class="poster" data-big="' + base + '.webp" aria-label="Enlarge poster: ' + esc(s.caption) + '"><img src="' + base + '-sm.webp" width="480" height="720" alt="" decoding="async"><span>' + esc(s.caption) + '</span></button>';
     });
-    var typo = cards.map(function (c) {
+    var posters = (G.screen || []).map(function (s) {
+      return '<button type="button" class="poster" data-big="' + esc(s.big || s.src) + '" aria-label="Enlarge poster: ' + esc(s.caption) + '"><img src="' + esc(s.src) + '" width="480" height="720" alt="" decoding="async"><span>' + esc(s.caption) + '</span></button>';
+    });
+    var shown = (G.screen || []).map(function (s) { return s.caption.replace(/ \(\d+\)$/, ''); });
+    var typo = cards.filter(function (c) { return shown.indexOf(c.t) < 0; }).map(function (c) {
       return '<figure class="poster"><div class="poster__card" style="background:' + c.bg + '"><small>Five stars from me</small><hr><b>' + esc(c.t) + '</b><span>' + c.y + '</span></div><figcaption>' + esc(c.t) + '</figcaption></figure>';
     });
-    $('#screenRoll').innerHTML = posters.concat(typo).join('');
+    $('#screenRoll').innerHTML = posters.concat(prints, typo).join('');
   }
+
+  $('#screenRoll').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-big]'), d = $('#bigPoster'); if (!b || !d.showModal) return;
+    var im = d.querySelector('img'); im.src = b.dataset.big; im.alt = b.getAttribute('aria-label').replace('Enlarge poster', 'Poster'); d.showModal();
+  });
+  $('#bigPoster').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+
+  /* ---------- the pasted posters drift a little as you scroll ---------- */
+  if (!reduceMotion) (function () {
+    var imgs = [].slice.call(document.querySelectorAll('.wall img')), busy = false;
+    function drift() {
+      busy = false; var h = window.innerHeight;
+      imgs.forEach(function (im, i) {
+        var r = im.parentNode.getBoundingClientRect(); if (r.bottom < -200 || r.top > h + 200) return;
+        im.style.setProperty('--p', ((r.top - h * .2) * (i % 2 ? .05 : .09)).toFixed(1) + 'px');
+      });
+    }
+    window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(drift); } }, { passive: true });
+    drift();
+  })();
+
+  /* ---------- hero: stars wired as a network, passing signals downhill into the black hole ---------- */
+  (function () {
+    var cv = $('#net'), hero = $('#hero'), g = cv.getContext('2d'), W, H, nodes, pulses, seen = true, last = 0;
+    function build() {
+      W = hero.clientWidth; H = hero.clientHeight; var k = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+      var s = Math.max(1180, Math.min(1.5 * window.innerWidth, 2700)), cx = W / 2, cy = s * .287, seed = 343;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      nodes = []; pulses = [];
+      for (var t = 0; t < 900 && nodes.length < 90; t++) {
+        var x = rnd() * W, y = rnd() * H, dx = (x - cx) / (s * .255), dy = (y - cy) / (s * .235);
+        if (dx * dx + dy * dy < 1 || Math.abs(y - cy) < s * .035) continue;       // keep the disc and the text clear
+        if (nodes.some(function (n) { return Math.hypot(n.x - x, n.y - y) < 62; })) continue;
+        nodes.push({ x: x, y: y, d: Math.hypot(x - cx, y - cy), r: 1.3 + rnd() * 2, lit: 0, to: [] });
+      }
+      nodes.forEach(function (n) {
+        n.to = nodes.filter(function (m) { return m !== n && m.d < n.d && Math.hypot(m.x - n.x, m.y - n.y) < 170; })
+          .sort(function (a, b) { return Math.hypot(a.x - n.x, a.y - n.y) - Math.hypot(b.x - n.x, b.y - n.y); }).slice(0, 3);
+      });
+    }
+    function fire(n) { if (n.to.length) pulses.push({ a: n, b: n.to[Math.floor(Math.random() * n.to.length)], t: 0 }); }
+    function draw(now) {
+      var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+      g.clearRect(0, 0, W, H); g.lineWidth = 1; g.strokeStyle = 'rgba(251,243,228,.17)'; g.beginPath();
+      nodes.forEach(function (n) { n.to.forEach(function (m) { g.moveTo(n.x, n.y); g.lineTo(m.x, m.y); }); }); g.stroke();
+      pulses = pulses.filter(function (p) {
+        p.t += dt * 1.1; var a = Math.max(0, p.t - .28), b = Math.min(1, p.t);
+        g.strokeStyle = 'rgba(255,214,140,.85)'; g.lineWidth = 1.6; g.beginPath();
+        g.moveTo(p.a.x + (p.b.x - p.a.x) * a, p.a.y + (p.b.y - p.a.y) * a); g.lineTo(p.a.x + (p.b.x - p.a.x) * b, p.a.y + (p.b.y - p.a.y) * b); g.stroke();
+        if (p.t >= 1 && !p.done) { p.done = 1; p.b.lit = 1; fire(p.b); }
+        return p.t < 1.28;
+      });
+      nodes.forEach(function (n) {
+        n.lit = Math.max(0, n.lit - dt * 1.4);
+        if (n.lit) { g.fillStyle = 'rgba(255,214,140,' + .3 * n.lit + ')'; g.beginPath(); g.arc(n.x, n.y, n.r + 8 * n.lit, 0, 7); g.fill(); }
+        g.fillStyle = 'rgba(255,240,214,' + (.62 + .38 * n.lit) + ')'; g.beginPath(); g.arc(n.x, n.y, n.r + n.lit, 0, 7); g.fill();
+      });
+      if (!reduceMotion && seen) { if (Math.random() < dt * 2.2 && nodes.length) fire(nodes[Math.floor(Math.random() * nodes.length)]); requestAnimationFrame(draw); }
+    }
+    build(); draw(0);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      var was = seen; seen = es[0].isIntersecting; if (seen && !was && !reduceMotion) { last = performance.now(); requestAnimationFrame(draw); }
+    }).observe(hero);
+    var w0 = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth === w0) return; w0 = window.innerWidth; build(); if (reduceMotion) draw(0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { build(); if (reduceMotion) draw(0); });
+  })();
 
   /* ---------- favourites ---------- */
   var favs = [
-    { title: 'Sing Street', year: '2016', bg: '#a8c9df', line: 'Start a band to impress a girl. Peak strategy. Zero notes.' },
+    { title: 'Sing Street', year: '2016', img: 'sing-street', bg: '#a8c9df', line: 'Start a band to impress a girl. Peak strategy. Zero notes.' },
     { title: 'Dazed and Confused', year: '1993', bg: '#f1c04b', line: 'Nothing happens for 102 minutes and it is perfect. Like my weekends.' },
-    { title: 'The Grand Budapest Hotel', year: '2014', bg: '#fbf3e4', line: 'Symmetry, pastry and a lobby boy. The holy trinity.' },
+    { title: 'The Grand Budapest Hotel', year: '2014', img: 'grand-budapest', bg: '#fbf3e4', line: 'Symmetry, pastry and a lobby boy. The holy trinity.' },
     { title: 'A Clockwork Orange', year: '1971', bg: '#b5dad2', line: 'Watch it once, think about it forever, recommend it to nobody.' }
   ];
   var flipped = {};
@@ -129,8 +211,9 @@
     $('#favs').innerHTML = favs.map(function (f, i) {
       var on = !!flipped[i];
       var inner = on ? '<small>My review, abridged</small><q>' + esc(f.line) + '</q>'
+                     : f.img ? '<img src="assets/img/gallery/screen/' + f.img + '.webp" alt="" width="1000" height="1500" loading="lazy">'
                      : '<small>A favourite</small><hr><b>' + esc(f.title) + '</b><span>' + f.year + '</span>';
-      return '<button class="fav lift" type="button" data-i="' + i + '" aria-pressed="' + on + '" aria-label="' + esc(f.title) + ', tap to flip" style="background:' + f.bg + '">' + inner + '</button>';
+      return '<button class="fav lift' + (f.img && !on ? ' fav--poster' : '') + '" type="button" data-i="' + i + '" aria-pressed="' + on + '" aria-label="' + esc(f.title) + ', tap to flip" style="background:' + f.bg + '">' + inner + '</button>';
     }).join('');
   }
   $('#favs').addEventListener('click', function (e) { var b = e.target.closest('.fav'); if (!b) return; var i = b.dataset.i; flipped[i] = !flipped[i]; renderFavs(); $('#favs').querySelector('[data-i="' + i + '"]').focus(); });
@@ -349,4 +432,18 @@
   renderModes(); renderTake(); renderProjects(); renderGallery(); renderFavs(); renderRev();
   renderMoods(); renderShelf(); renderTracks(); renderDial();
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- visitor ticket ---------- */
+  // Stays hidden unless a counter address is set and it answers with a number.
+  var ticket = $('#ticket'), counter = ticket && ticket.dataset.counter;
+  if (counter && window.fetch) {
+    fetch(counter, { method: 'POST', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !(d.count > 0)) return;
+        $('#ticketCount').textContent = String(d.count).padStart(4, '0');
+        ticket.hidden = false;
+      })
+      .catch(function () {});
+  }
 })();

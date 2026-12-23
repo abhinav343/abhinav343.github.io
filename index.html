@@ -28,7 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="preload" as="image" href="assets/img/bg/hero-films.webp" media="(min-width:761px)">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
   {
@@ -65,30 +66,31 @@
 <main id="main">
 
 <section class="hero" id="hero">
+  <div class="hero__sky" id="sky" aria-hidden="true"></div>
+  <canvas class="hero__net" id="net" aria-hidden="true"></canvas>
   <div class="wrap" id="top">
-    <p class="kicker" style="color:var(--ink)">A feature presentation in nine chapters</p>
-    <div class="hero__rule" aria-hidden="true"></div>
     <h1>Abhinav <span>Gupta</span></h1>
     <p class="hero__tag">explains the universe, with error bars.</p>
     <div class="chips" id="modes" role="group" aria-label="Pick a lens"></div>
-    <p class="hero__line" id="modeLine" aria-live="polite"></p>
     <div class="hero__row">
       <figure class="arch">
         <picture>
-          <source srcset="/assets/img/m42-sm.webp 800w, /assets/img/m42.webp 1583w" sizes="260px" type="image/webp">
-          <img src="/assets/img/m42-sm.jpg" alt="The Orion Nebula, M42, glowing magenta around the bright Trapezium stars" fetchpriority="high">
+          <source srcset="assets/img/m42-sm.webp 800w, assets/img/m42.webp 1583w" sizes="260px" type="image/webp">
+          <img src="assets/img/m42-sm.jpg" alt="The Orion Nebula, M42, glowing magenta around the bright Trapezium stars">
         </picture>
         <figcaption>M42 · my own colour composite</figcaption>
       </figure>
       <div class="hero__ctas">
+        <p class="kicker">A feature presentation in nine chapters</p>
+        <p class="hero__line" id="modeLine" aria-live="polite"></p>
         <a class="btn btn--dark" href="#showing">See the projects</a>
         <a class="btn" href="#dossier">Judge my films</a>
         <p class="hero__meta">Thiruvananthapuram · Take 343</p>
       </div>
       <figure class="arch sway">
         <picture>
-          <source srcset="/assets/img/bojack.webp" type="image/webp">
-          <img src="/assets/img/bojack.jpg" alt="BoJack Horseman mid-scream, standing in for the author">
+          <source srcset="assets/img/bojack.webp" type="image/webp">
+          <img src="assets/img/bojack.jpg" alt="BoJack Horseman mid-scream, standing in for the author">
         </picture>
         <figcaption>The author, on a Monday</figcaption>
       </figure>
@@ -103,7 +105,14 @@
   </div>
 </div>
 
-<section id="takes">
+<section id="takes" class="walled">
+  <div class="bg bg--boundary" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1" src="assets/img/posters/double-slit-sm.webp" srcset="assets/img/posters/double-slit-sm.webp 480w, assets/img/posters/double-slit.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/overfit-sm.webp" srcset="assets/img/posters/overfit-sm.webp 480w, assets/img/posters/overfit.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="l2 more" src="assets/img/posters/schrodinger-sm.webp" srcset="assets/img/posters/schrodinger-sm.webp 480w, assets/img/posters/schrodinger.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r2 more" src="assets/img/posters/pvalue-sm.webp" srcset="assets/img/posters/pvalue-sm.webp 480w, assets/img/posters/pvalue.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap wrap--narrow">
     <div class="head">
       <p class="kicker">Chapter one</p>
@@ -123,7 +132,12 @@
   </div>
 </section>
 
-<section id="showing" class="band band--teal" style="border-top:2px solid var(--ink)">
+<section id="showing" class="band band--teal walled" style="border-top:2px solid var(--ink)">
+  <div class="bg bg--galaxy" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1" src="assets/img/posters/critical-sm.webp" srcset="assets/img/posters/critical-sm.webp 480w, assets/img/posters/critical.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/butterfly-sm.webp" srcset="assets/img/posters/butterfly-sm.webp 480w, assets/img/posters/butterfly.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap">
     <div class="head">
       <p class="kicker kicker--green">Chapter two</p>
@@ -139,12 +153,12 @@
   </div>
 </section>
 
-<section id="gallery" class="band band--plum">
+<section id="gallery" class="band band--plum cosmos">
   <div class="wrap">
     <div class="head">
       <p class="kicker kicker--gold">Intermission</p>
       <h2 class="h2">The gallery</h2>
-      <p class="sub">Up top, things that are very far away, and a few from the lab. Down below, films that got five stars. Hover to pause the reel.</p>
+      <p class="sub">Up top, things that are very far away, and a few from the lab. Down below, a few favourites, silent classics redrawn, physics films that should exist, and the ones that got five stars. Tap a poster to see it big.</p>
     </div>
   </div>
   <div class="reel">
@@ -155,7 +169,12 @@
   </div>
 </section>
 
-<section id="dossier" class="band band--rose">
+<section id="dossier" class="band band--rose walled">
+  <div class="bg bg--reels" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1 framed" src="assets/img/gallery/screen/asteroid-city-sm.webp" srcset="assets/img/gallery/screen/asteroid-city-sm.webp 480w, assets/img/gallery/screen/asteroid-city.webp 900w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/trip-to-the-moon-sm.webp" srcset="assets/img/posters/trip-to-the-moon-sm.webp 480w, assets/img/posters/trip-to-the-moon.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap">
     <div class="head">
       <p class="kicker kicker--wine">Chapter three</p>
@@ -206,7 +225,12 @@
   </div>
 </section>
 
-<section id="picks" class="band">
+<section id="picks" class="band walled">
+  <div class="bg bg--trails" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1" src="assets/img/posters/nosferatu-sm.webp" srcset="assets/img/posters/nosferatu-sm.webp 480w, assets/img/posters/nosferatu.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/caligari-sm.webp" srcset="assets/img/posters/caligari-sm.webp 480w, assets/img/posters/caligari.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap">
     <div class="head">
       <p class="kicker">Chapter four</p>
@@ -219,7 +243,12 @@
   </div>
 </section>
 
-<section id="shelf-section" class="band band--sand">
+<section id="shelf-section" class="band band--sand sided">
+  <div class="bg bg--atlas" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1" src="assets/img/posters/dark-matter-sm.webp" srcset="assets/img/posters/dark-matter-sm.webp 480w, assets/img/posters/dark-matter.webp 1000w" sizes="340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/many-worlds-sm.webp" srcset="assets/img/posters/many-worlds-sm.webp 480w, assets/img/posters/many-worlds.webp 1000w" sizes="340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap wrap--narrow">
     <div class="head">
       <p class="kicker kicker--plum">Chapter five</p>
@@ -237,7 +266,12 @@
   </div>
 </section>
 
-<section id="jukebox">
+<section id="jukebox" class="sided">
+  <div class="bg bg--chladni" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1" src="assets/img/posters/sherlock-jr-sm.webp" srcset="assets/img/posters/sherlock-jr-sm.webp 480w, assets/img/posters/sherlock-jr.webp 1000w" sizes="340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/lost-world-sm.webp" srcset="assets/img/posters/lost-world-sm.webp 480w, assets/img/posters/lost-world.webp 1000w" sizes="340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap">
     <div class="head">
       <p class="kicker">Chapter six</p>
@@ -249,7 +283,7 @@
   </div>
 </section>
 
-<section id="dial" class="band band--plum" style="border-top:2px solid var(--ink)">
+<section id="dial" class="band band--plum cosmos" style="border-top:2px solid var(--ink)">
   <div class="wrap wrap--narrow" style="text-align:center">
     <div class="head">
       <p class="kicker kicker--gold">Chapter seven</p>
@@ -265,7 +299,12 @@
   </div>
 </section>
 
-<section id="credits" class="band band--blue">
+<section id="credits" class="band band--blue walled">
+  <div class="bg bg--flow" aria-hidden="true"><i></i></div>
+  <div class="wall" aria-hidden="true">
+    <img class="l1" src="assets/img/posters/local-minimum-sm.webp" srcset="assets/img/posters/local-minimum-sm.webp 480w, assets/img/posters/local-minimum.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+    <img class="r1" src="assets/img/posters/last-photon-sm.webp" srcset="assets/img/posters/last-photon-sm.webp 480w, assets/img/posters/last-photon.webp 1000w" sizes="(max-width:1000px) 40vw, 340px" width="480" height="720" alt="" loading="lazy">
+  </div>
   <div class="wrap wrap--narrow" style="text-align:center">
     <div class="head">
       <p class="kicker kicker--blue">Chapter eight</p>
@@ -300,12 +339,19 @@
       <a class="btn" href="https://letterboxd.com/stephendiopter/" target="_blank" rel="noopener">Letterboxd</a>
     </div>
     <p class="foot">© <span id="year">2026</span> Abhinav Gupta · Project figures come from the linked repositories · Tunes written in code, no samples</p>
+    <div class="ticket" id="ticket" data-counter="" hidden>
+      <span class="ticket__label">Audience so far</span>
+      <span class="ticket__count" id="ticketCount"></span>
+      <span class="ticket__label">unique visitors</span>
+    </div>
   </div>
 </section>
 
 </main>
 
-<script src="/assets/js/gallery.js"></script>
-<script src="/assets/js/main.js"></script>
+<dialog class="big-poster" id="bigPoster" aria-label="Poster"><img alt=""><form method="dialog"><button class="btn btn--mustard btn--sm">Close</button></form></dialog>
+
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
