@@ -61,8 +61,10 @@
   $('#nextTake').addEventListener('click', function () { take = (take + 1) % takes.length; renderTake(); });
 
   /* ---------- projects ---------- */
-  var tints = { physics: '#f1c04b', finance: '#a8c9df' };
+  var tints = { data: '#f4a3b0', physics: '#f1c04b', finance: '#a8c9df' };
   var projects = [
+    { g: 'data', genre: 'PAYMENTS', title: 'Why UPI’s decline rate doubled', img: 'upi', href: 'https://github.com/abhinav343/upi-autopay-declines', page: 'https://abhinav343.github.io/upi-autopay-declines/', plot: 'Nearly five years of NPCI data in SQL and Power BI, with automatic debits separated from the payments people make themselves.', ending: '4.6% → 11.2% in three years. Without AutoPay, 4.3% → 4.0%', review: 'The butler did it. The butler is AutoPay.' },
+    { g: 'data', genre: 'RETAIL', title: 'Write down when it sold out', img: 'soldout', href: 'https://github.com/abhinav343/sold-out-demand', page: 'https://abhinav343.github.io/sold-out-demand/', plot: 'An empty shelf records no sales, so the next order comes out too small. Real sales from 8,401 shelves, replayed to find the cheapest fix.', ending: 'Marking sold-out days cuts the cost of wrong orders by 7.8%. Overstocking to test demand didn’t pay', review: 'The main character came at 5 pm, found nothing and left.' },
     { g: 'physics', genre: 'COSMOLOGY', title: 'Bayesian cosmology with Pantheon+', img: 'supernova', href: 'https://github.com/abhinav343/supernova-cosmology', plot: 'MCMC and nested sampling written from scratch, run on 1,590 Type Ia supernovae with full systematics.', ending: 'Ωm = 0.332 ± 0.018, w = −0.90 ± 0.15', review: 'The universe is accelerating. So is my laptop fan.' },
     { g: 'physics', genre: 'PARTICLE PHYSICS', title: 'Dimuon resonances in CMS open data', img: 'dimuon', href: 'https://github.com/abhinav343/cms-dimuon-resonances', plot: 'Unbinned likelihood fits from J/ψ to the Z, plus a search for a new narrow resonance.', ending: 'ΓZ = 2.19 ± 0.22 GeV. No new particle, global p = 0.74', review: 'A thriller where the monster never shows up. Realistic.' },
     { g: 'physics', genre: 'DARK MATTER', title: 'Dark-matter halos of 149 SPARC galaxies', img: 'sparc', href: 'https://github.com/abhinav343/sparc-dark-matter', plot: 'Bayesian NFW and cored halo fits to every rotation curve, nuisances marginalised.', ending: '71% of galaxies prefer cored halos, mostly dwarfs', review: 'Invisible lead actor. Still steals every scene.' },
@@ -85,7 +87,8 @@
         '<p class="card__end" style="background:' + tints[p.g] + '">Ending: ' + esc(p.ending) + '</p>' +
         '<p class="card__review">“' + esc(p.review) + '”</p>' +
         '<div class="card__foot"><div class="stars" role="group" aria-label="Rate ' + esc(p.title) + '">' + stars + '</div>' +
-        '<a class="card__code" href="' + p.href + '" target="_blank" rel="noopener">Code →</a></div></div></article>';
+        '<div class="card__links">' + (p.page ? '<a class="card__code" href="' + p.page + '" target="_blank" rel="noopener" aria-label="Live page: ' + esc(p.title) + '">Live →</a>' : '') +
+        '<a class="card__code" href="' + p.href + '" target="_blank" rel="noopener">Code →</a></div></div></div></article>';
     }).join('');
   }
   $('#genres').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; genre = b.dataset.id; renderProjects(); });

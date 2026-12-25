@@ -165,6 +165,7 @@ p { margin: 0; }
 .stars { display: flex; }
 .stars button { width: 34px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; font-size: 25px; line-height: 1; color: #b9a7ad; }
 .stars button.on { color: var(--red); }
+.card__links { display: flex; gap: 14px; }
 .card__code { font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 
 /* gallery */
