@@ -168,6 +168,28 @@ p { margin: 0; }
 .card__links { display: flex; gap: 14px; }
 .card__code { font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 
+/* props department: the 3D builder on its little stage. The still picture sits under the canvas and is what you get without WebGL */
+.props { background: var(--mustard) repeating-conic-gradient(from -4deg at var(--rays, 70% 58%), rgba(207, 138, 20, .3) 0 7.4deg, transparent 7.5deg 14.9deg, rgba(207, 138, 20, .3) 15deg); overflow: hidden; overflow: clip; }
+.props__in { flex-direction: row; justify-content: center; gap: 48px clamp(40px, 7vw, 110px); }
+.props__text { flex: 0 1 470px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.props .kicker, .props .sub { color: var(--ink); text-wrap: balance; }
+.props .h2 { font-size: clamp(42px, 5.6vw, 76px); line-height: .95; }
+.props__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.props__stage { flex: 0 1 min(470px, max(300px, 64svh)); margin: 0; display: flex; flex-direction: column; gap: 22px; }
+.props__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 2px solid var(--ink); border-radius: 999px 999px 18px 18px; background: #f2b3bb; box-shadow: 8px 8px 0 var(--ink); }
+.props__frame img, .props__frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.props__frame canvas { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.is-live .props__frame canvas { opacity: 1; }
+.props__stage figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 46px; font-size: 15px; font-weight: 600; }
+@media (max-width: 860px) {
+  .props { --rays: 50% 68%; }
+  .props__in { flex-direction: column; }
+  .props__text { flex-basis: auto; align-items: center; text-align: center; }
+  .props__links { justify-content: center; }
+  .props__links .btn { padding: 0 20px; font-size: 14px; }
+  .props__stage { flex-basis: auto; width: min(100%, 420px, max(250px, 64svh)); }
+}
+
 /* gallery */
 #gallery { overflow: hidden; }
 #gallery .wrap { padding-bottom: 32px; }
@@ -299,11 +321,12 @@ button.poster span { font-size: 13px; color: #f3e6ea; text-shadow: 0 0 8px #1f10
 @media (max-width: 520px) {
   .wrap { padding: 72px 18px; }
   .shot { width: 260px; } .poster { width: 170px; }
+  .props__stage figcaption { justify-content: center; }
   .hero__ctas { padding: 24px 20px; } .arch { flex-basis: 200px; }
   .cosmos { background-image: url(../img/bg/web-sm.webp); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sway, .ticker__track, .roll, .eq i { animation: none !important; }
-  .lift, .btn, .chip, .spine, .take, .hero__sky i, button.poster img { transition: none !important; }
+  .lift, .btn, .chip, .spine, .take, .hero__sky i, button.poster img, .props__frame canvas { transition: none !important; }
 }

@@ -154,6 +154,30 @@
   </div>
 </section>
 
+<section id="props" class="band props" data-figurine>
+  <div class="wrap props__in">
+    <div class="props__text">
+      <p class="kicker">Behind the scenes</p>
+      <h2 class="h2">The props department</h2>
+      <p class="sub">Somebody has to build the stars. This one tightens every bolt, and wears an error bar on the cap so nobody forgets the uncertainty.</p>
+      <div class="props__links">
+        <a class="btn btn--dark" href="https://github.com/abhinav343" target="_blank" rel="noopener">All the code</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="props__stage">
+      <div class="props__frame" data-frame>
+        <img src="assets/img/figurine/still.webp" width="960" height="1200" loading="lazy" alt="A painted wooden toy builder in red overalls and a mustard cap, holding a spanner and a star with one point still unpainted. An error bar stands on top of the cap.">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <span data-hint data-mouse="Move your cursor. The builder looks." data-touch="Tap. The builder looks.">One star, nearly finished.</span>
+        <button class="chip props__hold" type="button" data-hold aria-pressed="false" hidden>Hold still</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="gallery" class="band band--plum cosmos">
   <div class="wrap">
     <div class="head">
@@ -354,5 +378,6 @@
 
 <script src="assets/js/gallery.js"></script>
 <script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/figurine/index.js"></script>
 </body>
 </html>
